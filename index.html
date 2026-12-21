@@ -12,12 +12,12 @@
 :root{color-scheme:dark;--fundo:#263120;--verde:#3b4c30;--oliva:#5f7257;--ouro:#e3bd55;--creme:#f5eedb;--caqui:#74654a;--preto:#141712;--t:"Italiana","Didot","Bodoni MT",serif;--c:"Jost","Century Gothic","Futura",sans-serif}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 html{scroll-padding-top:84px;scroll-behavior:smooth;background:var(--fundo)}
-body{margin:0;background:var(--fundo);color:var(--creme);font:17px/1.6 var(--c);overflow-x:clip}
+body{margin:0;background:var(--fundo);color:var(--creme);font:18px/1.6 var(--c);overflow-x:clip}
 img{max-width:100%;display:block}a{color:inherit}p,h1,h2,h3{margin:0}p{max-width:62ch}
 h1,h2,h3{font-family:var(--t);font-weight:400;line-height:1.05;text-wrap:balance}
-h1,h2{font-size:clamp(38px,5.4vw,64px)}h3{font-size:28px}
-.faixa{padding:clamp(48px,7vw,96px) max(5vw,20px)}.faixa>*{max-width:1240px;margin-inline:auto}
-.topo{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 40px;margin-bottom:clamp(24px,3.4vw,44px)}.topo>div{display:grid;gap:12px}
+h1,h2{font-size:clamp(42px,6vw,84px)}h3{font-size:clamp(26px,2.2vw,34px)}
+.faixa{padding:clamp(64px,10vw,150px) max(5vw,20px)}.faixa>*{max-width:1480px;margin-inline:auto}
+.topo{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 40px;margin-bottom:clamp(32px,4.6vw,72px)}.topo>div{display:grid;gap:12px}
 .bt{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:10px 26px;border-radius:999px;border:1px solid var(--ouro);background:var(--ouro);color:var(--preto);font:500 17px var(--c);text-decoration:none;cursor:pointer;transition:background .2s,color .2s,transform .2s}
 .bt:hover{transform:translateY(-2px)}.bt.v{background:transparent;color:var(--creme)}.bt.v:hover{background:var(--ouro);color:var(--preto)}.bt:disabled{opacity:.45;cursor:default;transform:none}
 .linha{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
@@ -47,98 +47,89 @@ h1,h2{font-size:clamp(38px,5.4vw,64px)}h3{font-size:28px}
 <div id="troca" aria-hidden="true"></div>
 
 <style>
-header{position:sticky;top:0;z-index:50;background:var(--verde);display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);min-height:72px}
+header{position:sticky;top:0;z-index:50;background:var(--fundo);display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);min-height:72px}
 header .logo{display:flex;align-items:center;gap:8px;font:400 29px/1 var(--t);color:var(--ouro);text-decoration:none;white-space:nowrap}
 header .logo svg{width:44px;height:50px}
 header nav{display:flex;gap:4px;margin-left:auto}
 header nav a{padding:10px 13px;text-decoration:none;border-bottom:2px solid transparent}
 header nav a:hover,header nav a[aria-current]{color:var(--ouro);border-color:var(--ouro)}
 #sac{flex:none;min-height:46px;padding:6px 18px}#sac i{font-style:normal;font-weight:600;font-variant-numeric:tabular-nums}
-@media(max-width:900px){header{flex-wrap:wrap;gap:6px 12px;padding-bottom:0}#sac{margin-left:auto}header nav{order:3;width:calc(100% + 32px);margin:0 -16px;padding:0 12px;overflow-x:auto;scrollbar-width:none;background:#334229}header nav a{flex:none;padding:11px 12px}html{scroll-padding-top:128px}}
+@media(max-width:900px){header{flex-wrap:wrap;gap:6px 12px;padding-bottom:0}#sac{margin-left:auto}header nav{order:3;width:calc(100% + 32px);margin:0 -16px;padding:0 12px;overflow-x:auto;scrollbar-width:none}header nav a{flex:none;padding:11px 12px}html{scroll-padding-top:128px}}
 </style>
 <header>
   <a class="logo" href="#inicio"><svg viewBox="230 150 550 780" aria-hidden="true"><path class="marca" fill="currentColor" fill-rule="evenodd"/></svg>Santa &amp; Co</a>
-  <nav aria-label="Abas"><a href="#inicio">Início</a><a href="#joias">Joias</a><a href="#tattoo">Tattoo</a><a href="#artes">Artes</a><a href="#equipe">Equipe</a><a href="#contato">Contato</a><a href="#painel" id="abaPainel" hidden>Painel</a></nav>
-  <button class="bt" id="sac" type="button">Sacola <i id="sacN">0</i></button>
+  <nav aria-label="Abas"><a href="#joias">Joias</a><a href="#tattoo">Tattoo</a><a href="#artes">Artes</a><a href="#equipe">Equipe</a><a href="#contato">Contato</a><a href="#painel" id="abaPainel" hidden>Painel</a></nav>
+  <button class="bt v" id="sac" type="button">Sacola <i id="sacN">0</i></button>
 </header>
 
 <main>
 <style>
-.porta{position:relative;display:grid;grid-template-columns:1fr 1fr;height:min(74svh,760px);min-height:480px}
+.porta{position:relative;display:grid;grid-template-columns:1fr 1fr;height:calc(100svh - 72px);min-height:520px}
 .porta a{position:relative;overflow:hidden;display:grid;align-content:end;gap:8px;padding:clamp(24px,4vw,60px);text-decoration:none;color:var(--creme);background:var(--preto)}
 .porta img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:respira 14s ease-in-out infinite alternate}
 .porta a::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,23,18,.05) 35%,rgba(20,23,18,.88))}
-.porta a>*:not(img){position:relative;z-index:1}.porta strong{font:400 clamp(56px,9.4vw,128px)/.92 var(--t)}
+.porta a>*:not(img){position:relative;z-index:1}.porta strong{font:400 clamp(68px,12vw,190px)/.92 var(--t)}
 .porta em{font-style:normal;font-size:18px;max-width:32ch}.porta u{text-decoration-color:var(--ouro);text-underline-offset:7px;text-decoration-thickness:2px;padding-top:6px;font-weight:500}
 @keyframes respira{to{transform:scale(1.07)}}
-.selo{position:absolute;z-index:3;left:50%;top:38%;width:clamp(128px,15vw,200px);aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:var(--oliva);pointer-events:none;overflow:hidden}
-.selo svg{position:absolute;inset:0;width:100%;height:100%}.gira{animation:gira 26s linear infinite}@keyframes gira{to{transform:rotate(-360deg)}}
-.abertura{background:var(--oliva)}.pil{display:grid;gap:20px;justify-items:start}.abertura h1{max-width:21ch}
-@media(max-width:700px){.porta{grid-template-columns:1fr;grid-template-rows:1fr 1fr;height:calc(100svh - 124px);min-height:560px;max-height:820px}.porta a{padding:20px 20px 26px}.porta em{font-size:16px;max-width:30ch}.selo{left:auto;top:50%;right:4px;translate:0 -50%;width:118px}}
+@media(max-width:700px){.porta{grid-template-columns:1fr;grid-template-rows:1fr 1fr;height:calc(100svh - 122px);min-height:540px}}
 </style>
 <section data-v="inicio">
   <div class="porta">
-    <a href="#joias"><img src="img/capa-joia.jpg" alt="Argola de titânio Tisífone, com spikes e esferas, sobre carvão"><strong>Joias</strong><em>Titânio F-136 com rosca interna, para perfuração.</em><u>Comprar joias</u></a>
-    <a href="#tattoo"><img src="img/mascara.jpg" alt="Tatuagem de máscara guardiã no peito, por Fabricio Soares"><strong>Tattoo</strong><em>Desenho feito ao punho, direto na sua pele.</em><u>Marcar sessão</u></a>
-    <div class="selo" aria-hidden="true"><svg class="gira" viewBox="0 0 1080 1080"><path class="anel" fill="#e3bd55"/></svg><svg viewBox="-420 -420 1920 1920"><path class="marca" fill="#e3bd55" fill-rule="evenodd"/></svg></div>
+    <a href="#joias"><img src="img/capa-joia.jpg" alt="Argola de titânio Tisífone, com spikes e esferas, sobre carvão"><strong>Joias</strong><u>Comprar joias</u></a>
+    <a href="#tattoo"><img src="img/mascara.jpg" alt="Tatuagem de máscara guardiã no peito, por Fabricio Soares"><strong>Tattoo</strong><u>Marcar sessão</u></a>
+    
   </div>
-  <div class="faixa abertura"><div class="pil"><h1>Cravando momentos preciosos no corpo</h1><p>Estúdio de piercing e tatuagem no Centro de Curitiba. Cuidado e segurança para quem deseja peças luxuosas e celebra os momentos valiosos da vida.</p><div class="linha"><a class="bt" href="#marcar">Marcar horário</a><a class="bt v" href="https://share.google/VtNn7HvveK9SlHysS" target="_blank" rel="noopener">Nota 5,0 no Google, 226 avaliações</a></div></div></div>
-</section>
+  </section>
 
 <style>
-.rolo{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(230px,23%,290px);gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:16px;scrollbar-color:var(--ouro) transparent;scrollbar-width:thin}.rolo>*{scroll-snap-align:start}
-.topo>.setas{display:flex}.setas button{width:50px;height:50px;border-radius:50%;border:1px solid var(--ouro);background:none;color:var(--creme);font-size:20px;cursor:pointer}.setas button:hover{background:var(--ouro);color:var(--preto)}
 .joia{display:grid;gap:12px;align-content:start}
 .joia .ft{position:relative;display:block;width:100%;padding:0;border:0;aspect-ratio:1;border-radius:44px;overflow:hidden;cursor:pointer;background:var(--preto)}
 .joia .ft img{width:100%;height:100%;object-fit:cover;transition:transform .7s}.joia .ft:hover img{transform:scale(1.07)}
 .joia .fora img{filter:saturate(.4) brightness(.7)}.joia .fora::after{content:"Esgotado";position:absolute;left:18px;bottom:16px;font:500 16px var(--c);color:var(--creme)}
-.joia h3{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}.joia h3 span,.preco{font:500 18px var(--c);color:var(--ouro);white-space:nowrap}.joia s,.preco s{opacity:.7;font-weight:400;color:var(--creme);margin-right:6px}
-.joia .bt{min-height:46px;width:100%;padding:8px 12px}
+.joia h3{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}.joia h3 span,.preco{font:400 18px var(--c);color:var(--ouro);white-space:nowrap}.joia s,.preco s{opacity:.7;font-weight:400;color:var(--creme);margin-right:6px}
 .sel{display:grid;place-items:center;height:100%;padding:24px;color:var(--ouro)}
-.totens{background:var(--caqui)}
-.seis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(18px,2.6vw,36px)}
+
+.seis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(40px,7vw,110px)}
 .totem{display:grid;gap:14px;justify-items:center;align-content:end;background:none;border:0;padding:6px 0;color:var(--creme);font:400 25px/1.1 var(--t);cursor:pointer}
 .totem svg{width:100%;height:auto;overflow:visible}.totem:hover{color:#fff}
-@media(max-width:820px){.seis{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:480px){.seis{grid-template-columns:repeat(2,minmax(0,1fr))}.setas button{display:none}.rolo{grid-auto-columns:74%}}
+@media(max-width:600px){.seis{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 28px}}
 </style>
-<section class="faixa" data-v="inicio"><div class="topo"><div><h2>Joias da casa</h2><p>Mitos, Celestes e Divinos: três coleções em titânio grau implante.</p></div><div class="setas linha"><button type="button" data-rola="-1" aria-label="Anteriores">←</button><button type="button" data-rola="1" aria-label="Próximas">→</button><a class="bt v" href="#joias">Ver todas</a></div></div><div class="rolo" id="destaques" tabindex="0" aria-label="Joias em destaque"></div></section>
-<section class="faixa totens" data-v="inicio artes"><div class="topo"><div><h2>Totens do folclore brasileiro</h2><p>Seis desenhos de Fabricio Soares para tatuar no tamanho e no lugar que você quiser, ajustados ao seu corpo. Toque em um para reservar.</p></div></div><div class="seis" data-totens></div></section>
+<section class="faixa" data-v="inicio"><div class="topo"><h2>Joias em destaque</h2><a class="bt v" href="#joias">Ver todas</a></div><div class="grade quatro" id="destaques"></div></section>
+<section class="faixa totens" data-v="artes"><div class="topo"><div><h1>Totens</h1><p>Desenhos de Fabricio Soares inspirados no folclore brasileiro. Toque em um para reservar.</p></div></div><div class="seis" data-totens></div></section>
 
 <style>
-.dono{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);background:var(--preto)}
-.dono>img{width:100%;height:100%;max-height:820px;object-fit:cover;object-position:50% 20%}
+.pil{display:grid;gap:28px;justify-items:start}.dono{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);background:var(--preto)}
+.dono>img{width:100%;height:100%;max-height:1000px;object-fit:cover;object-position:50% 20%}
 .dono>div{padding:clamp(36px,6vw,88px) max(5vw,20px);display:grid;gap:20px;align-content:center;justify-items:start}
-.dono h2{font-size:clamp(46px,7vw,92px)}.dono .cargo{color:var(--ouro);font-size:20px}
-.zelo{background:var(--oliva)}.tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(22px,3vw,44px)}.tres>div{display:grid;gap:10px;align-content:start;border-top:1px solid var(--creme);padding-top:20px}
+.dono h2{font-size:clamp(52px,8vw,124px)}.dono .cargo{color:var(--ouro);font-size:20px}
+.zelo{background:var(--verde)}.tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(22px,3vw,44px)}.tres>div{display:grid;gap:10px;align-content:start;border-top:1px solid var(--creme);padding-top:20px}
 @media(max-width:820px){.dono,.tres{grid-template-columns:minmax(0,1fr)}.dono>img{max-height:520px}}
 </style>
 <section class="dono" data-v="inicio equipe" id="dono"></section>
 
 
 <style>
-.cab{background:var(--verde);padding:clamp(44px,6vw,88px) max(5vw,20px)}.cab>*{max-width:1240px;margin-inline:auto}.cab h1{font-size:clamp(60px,11vw,150px);line-height:.92}.cab p{font-size:19px;margin-top:16px}
-.filtro{background:#334229;padding:16px max(5vw,20px)}.filtro>div{max-width:1240px;margin:auto;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.col+.col{padding-top:0}.cab{padding:clamp(56px,8vw,130px) max(5vw,20px) clamp(28px,4vw,56px)}.cab>*{max-width:1480px;margin-inline:auto}.cab h1,.totens h1{font-size:clamp(68px,12vw,190px);line-height:.92}.cab p{font-size:19px;margin-top:16px}
+.filtro{padding:0 max(5vw,20px)}.filtro>div{max-width:1480px;margin:auto;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .chip{min-height:44px;padding:6px 18px;border-radius:999px;border:1px solid rgba(245,238,219,.45);background:none;color:var(--creme);font:16px var(--c);cursor:pointer}.chip[aria-pressed=true]{background:var(--creme);color:var(--preto);border-color:var(--creme)}
 input,select,textarea{width:100%;min-height:48px;padding:10px 16px;border-radius:14px;border:1px solid rgba(245,238,219,.4);background:rgba(20,23,18,.35);color:var(--creme);font:17px var(--c)}select option{background:var(--preto)}::placeholder{color:rgba(245,238,219,.65)}textarea{min-height:110px;resize:vertical}
-.filtro input{flex:1 1 220px;width:auto}.filtro select{width:auto;flex:0 1 220px}
-.col[data-c=mitos]{background:#191b1c}.col[data-c=celestes]{background:#40302b}.col[data-c=divinos]{background:#87571a}.col[data-c=cuidados]{background:var(--oliva)}.col[data-c=arte]{background:var(--caqui)}
-.grade{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 24px}@media(max-width:1000px){.grade{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:700px){.grade{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 14px}.joia .ft{border-radius:30px}.joia h3{font-size:24px}.joia .bt{font-size:16px}.filtro select{flex:1 1 100%}}
+.filtro input{flex:0 1 320px;width:auto;margin-left:auto}@media(max-width:700px){.filtro input{flex:1 1 100%}}.filtro+div .col:first-child{padding-top:clamp(40px,5vw,80px)}
+.grade{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(40px,5vw,80px) clamp(20px,3vw,48px)}@media(min-width:901px){.quatro{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:700px){.grade{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 14px}.joia .ft{border-radius:30px}.joia h3{display:grid;gap:2px}}
 </style>
-<div data-v="joias"><div class="cab"><h1>Joias</h1><p>Escolha as peças, monte a sacola e feche pelo WhatsApp. A equipe ajuda no tamanho e no calibre certos para a sua perfuração.</p></div>
-<div class="filtro"><div><span class="linha" id="chips"></span><input id="busca" type="search" placeholder="Buscar por nome ou pedra" aria-label="Buscar joia"><select id="ordem" aria-label="Ordenar"><option value="">Ordem da coleção</option><option value="1">Menor preço</option><option value="-1">Maior preço</option><option value="e">Disponíveis primeiro</option></select></div></div>
+<div data-v="joias"><div class="cab"><h1>Joias</h1><p>Titânio grau implante. Escolha a peça e feche pelo WhatsApp.</p></div>
+<div class="filtro"><div><span class="linha" id="chips"></span><input id="busca" type="search" placeholder="Buscar joia" aria-label="Buscar joia"></div></div>
 <div id="lista"></div></div>
-<section class="faixa zelo" data-v="inicio joias"><div class="topo"><h2>Do ultrassom à autoclave</h2></div><div class="tres"><div><h3>Limpeza</h3><p>Desinfecção em álcool 70° e esterilização por ultrassom com detergente enzimático.</p></div><div><h3>Selagem</h3><p>Cada joia é selada em papel grau cirúrgico.</p></div><div><h3>Autoclave</h3><p>A peça selada passa pela autoclave e só é aberta na sua aplicação.</p></div></div></section>
+<section class="faixa zelo" data-v="joias"><div class="topo"><h2>Do ultrassom à autoclave</h2></div><div class="tres"><div><h3>Limpeza</h3><p>Desinfecção em álcool 70° e esterilização por ultrassom com detergente enzimático.</p></div><div><h3>Selagem</h3><p>Cada joia é selada em papel grau cirúrgico.</p></div><div><h3>Autoclave</h3><p>A peça selada passa pela autoclave e só é aberta na sua aplicação.</p></div></div></section>
 
 <style>
-.metodo{background:var(--caqui)}.obra{display:grid;gap:16px;align-content:start}.obra button{padding:0;border:0;background:none;cursor:zoom-in;border-radius:44px;overflow:hidden;aspect-ratio:4/5}.obra img{width:100%;height:100%;object-fit:cover;transition:transform .7s}.obra button:hover img{transform:scale(1.05)}
-.marca-h{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,72px);align-items:start}
+.metodo{padding-top:clamp(20px,3vw,40px)}.obra{display:grid;gap:16px;align-content:start}.obra button{padding:0;border:0;background:none;cursor:zoom-in;border-radius:44px;overflow:hidden;aspect-ratio:4/5}.obra img{width:100%;height:100%;object-fit:cover;transition:transform .7s}.obra button:hover img{transform:scale(1.05)}
+.marca-h form{max-width:900px}#agVai{justify-self:start}
 form{display:grid;grid-template-columns:1fr 1fr;gap:18px}form>*{grid-column:span 2}form .m{grid-column:span 1}label,fieldset{display:grid;gap:8px;font-weight:500;border:0;padding:0;margin:0}legend{padding:0 0 8px}input[type=range]{accent-color:var(--ouro);padding:0;background:none;border:0}
-.recado{background:var(--creme);color:var(--preto);border-radius:28px;padding:28px;display:grid;gap:18px;position:sticky;top:96px}.recado pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:17px/1.5 var(--c)}.recado small{font-size:15px}
-@media(max-width:900px){.marca-h{grid-template-columns:minmax(0,1fr)}.recado{position:static}}@media(max-width:480px){form .m{grid-column:span 2}}
+@media(max-width:480px){form .m{grid-column:span 2}}
 </style>
-<div data-v="tattoo"><div class="cab"><h1>Tattoo</h1><p>Free hand, ou mão livre: o desenho nasce ao punho, direto na pele, pensado para o seu tipo de corpo.</p><div class="linha" style="margin-top:24px"><a class="bt" href="#marcar">Marcar minha tattoo</a><a class="bt v" href="#artes">Ver as artes</a></div></div></div>
-<section class="faixa metodo" data-v="tattoo artes"><div class="topo"><div><h2>Como cada peça é pensada</h2></div></div><div class="tres" id="obras"></div></section>
-<section class="faixa" data-v="tattoo" id="marcar"><div class="topo"><div><h2>Marque seu horário</h2><p>Preencha e a mensagem fica pronta para você conferir e enviar no WhatsApp do estúdio.</p></div></div>
+<div data-v="tattoo"><div class="cab"><h1>Tattoo</h1><p>Desenho à mão livre, direto na pele, pensado para o seu corpo.</p><div class="linha" style="margin-top:24px"><a class="bt" href="#marcar">Marcar minha tattoo</a></div></div></div>
+<section class="faixa metodo" data-v="tattoo"><div class="tres" id="obras"></div></section>
+<section class="faixa" data-v="tattoo" id="marcar" style="background:var(--verde)"><div class="topo"><div><h2>Marque seu horário</h2><p>Preencha e envie a mensagem pronta pelo WhatsApp.</p></div></div>
 <div class="marca-h"><form id="agenda">
 <fieldset><legend>O que você quer fazer?</legend><div class="linha" id="servico"><button class="chip" type="button" aria-pressed="true">Tatuagem</button><button class="chip" type="button" aria-pressed="false">Perfuração</button><button class="chip" type="button" aria-pressed="false">Trocar joia</button></div></fieldset>
 <label class="m">Seu nome<input id="agNome" autocomplete="name"></label>
@@ -146,29 +137,27 @@ form{display:grid;grid-template-columns:1fr 1fr;gap:18px}form>*{grid-column:span
 <label class="m">Lugar do corpo<input id="agLugar" placeholder="Ex.: antebraço, orelha, peito"></label>
 <label class="m"><span>Tamanho: <output id="agCmV">15 cm</output></span><input id="agCm" type="range" min="3" max="60" value="15"></label>
 <label class="m">Dia de preferência<input id="agDia" type="date"></label>
-<label class="m">Período<select id="agHora"><option>Tanto faz</option><option>Manhã</option><option>Tarde</option><option>Noite</option></select></label>
-<label>Conte a ideia<textarea id="agIdeia" placeholder="Estilo, referências, se é cobertura, se é a primeira"></textarea></label></form>
-<div class="recado"><h3>Sua mensagem</h3><pre id="agMsg"></pre><a class="bt" id="agVai" target="_blank" rel="noopener" href="#marcar">Enviar no WhatsApp</a><small id="agAviso" role="status">O horário só fica confirmado depois da resposta do estúdio.</small></div></div></section>
+<label>Conte a ideia<textarea id="agIdeia" ></textarea></label><a class="bt" id="agVai" target="_blank" rel="noopener" href="#marcar">Enviar no WhatsApp</a><small id="agAviso" role="status">O horário só fica confirmado depois da resposta do estúdio.</small></form></div></section>
 
-<div data-v="artes"><div class="faixa" style="background:var(--preto)"><div class="pil"><h2>Papel, tela, parede, osso, madeira e metal</h2><p>Antes da pele, muito desenho em papel sulfite e couché, telas, paredes, ossadas de animais, madeiras e metais. Hoje as artes são feitas para tatuagem.</p><div class="linha"><a class="bt" href="https://www.instagram.com/o.fabricio.soares" target="_blank" rel="noopener">Mais artes em @o.fabricio.soares</a></div></div></div></div>
+<div data-v="artes"><div class="faixa" style="background:var(--verde)"><div class="pil"><h2>Papel, tela, parede, osso, madeira e metal</h2><div class="linha"><a class="bt" href="https://www.instagram.com/o.fabricio.soares" target="_blank" rel="noopener">Mais artes em @o.fabricio.soares</a></div></div></div></div>
 
 <style>
-.gente{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3vw,40px)}.gente article{display:grid;gap:12px;align-content:start;justify-items:start}.gente .rt{width:100%;aspect-ratio:4/5;border-radius:44px;overflow:hidden;background:var(--caqui);display:grid;place-items:center;color:var(--creme)}.gente .rt img{width:100%;height:100%;object-fit:cover}.gente .rt svg{width:66%;height:auto}.gente .cargo{color:var(--ouro)}.vaga .rt{background:none;border:1px dashed var(--ouro)}
+.gente{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3vw,40px)}.gente article{display:grid;gap:12px;align-content:start;justify-items:start}.gente .rt{width:100%;aspect-ratio:4/5;border-radius:44px;overflow:hidden;background:var(--verde);display:grid;place-items:center;color:var(--creme)}.gente .rt img{width:100%;height:100%;object-fit:cover}.gente .rt svg{width:66%;height:auto}.gente .cargo{color:var(--ouro)}.vaga .rt{background:none;border:1px dashed var(--ouro)}
 @media(max-width:820px){.gente{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){.gente{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="faixa" data-v="equipe"><div class="topo"><div><h2>Quem faz a Santa</h2><p>As frentes da casa e os colaboradores do estúdio.</p></div></div><div class="gente" id="gente"></div></section>
+<section class="faixa" data-v="equipe"><div class="topo"><div><h2>Colaboradores</h2></div></div><div class="gente" id="gente"></div></section>
 
 <style>
-.liga{background:var(--oliva);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,90px);align-items:center;max-width:none!important}
+.liga{padding-top:20px!important;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,90px);align-items:center;max-width:none!important}
 .disco{container-type:inline-size;overflow:hidden;border-radius:50%;position:relative;aspect-ratio:1;width:min(100%,560px);display:grid;place-items:center;text-align:center;text-decoration:none;justify-self:center;margin:0}
 .disco svg{position:absolute;inset:0;width:100%;height:100%}.disco span{display:grid;gap:8px;position:relative}.disco b{font:400 9.6cqw/1 var(--t);color:var(--ouro);white-space:nowrap}
 .onde{display:grid;gap:30px;margin:0}.onde>div{display:grid;gap:10px;justify-items:start}
 @media(max-width:820px){.liga{grid-template-columns:minmax(0,1fr)}}
 </style>
 <div data-v="contato"><div class="cab"><h1>Contato</h1></div><div class="faixa liga"><a class="disco" data-zap="Olá, Santa & Co! Vim pelo site." target="_blank" rel="noopener"><svg class="gira" viewBox="190 190 700 700" aria-hidden="true"><path class="anel" fill="#e3bd55"/></svg><span>Chame no WhatsApp<b class="fone"></b>Atendimento 24 horas</span></a>
-<div class="onde"><div><h2>Av. Luiz Xavier, 68</h2><p>Galeria Tijucas, Centro, Curitiba, PR, 80060-120</p><div class="linha"><a class="bt" href="https://www.google.com/maps/search/?api=1&query=Santa+%26+Co+Av.+Luiz+Xavier+68+Curitiba" target="_blank" rel="noopener">Como chegar</a><a class="bt v" href="https://share.google/VtNn7HvveK9SlHysS" target="_blank" rel="noopener">Ver no Google</a></div></div>
-<div><h3>Instagram</h3><p><a href="https://www.instagram.com/santa.tattooers" target="_blank" rel="noopener">@santa.tattooers</a>, <a href="https://www.instagram.com/santa.perfora" target="_blank" rel="noopener">@santa.perfora</a> e <a href="https://www.instagram.com/o.fabricio.soares" target="_blank" rel="noopener">@o.fabricio.soares</a></p></div>
-<div><h3>Telefone</h3><p><a class="fone" id="tel"></a></p><button class="bt v" type="button" id="copiaFone">Copiar número</button></div></div></div></div>
+<div class="onde"><div><h2>Av. Luiz Xavier, 68</h2><p>Galeria Tijucas, Centro, Curitiba, PR, 80060-120</p><div class="linha"><a class="bt" href="https://www.google.com/maps/search/?api=1&query=Santa+%26+Co+Av.+Luiz+Xavier+68+Curitiba" target="_blank" rel="noopener">Como chegar</a><a class="bt v" href="https://share.google/VtNn7HvveK9SlHysS" target="_blank" rel="noopener">5,0 no Google</a></div></div>
+<div><h3>Instagram</h3><p><a href="https://www.instagram.com/santa.tattooers" target="_blank" rel="noopener">@santa.tattooers</a></p></div>
+</div></div></div>
 
 <style>
 .pn{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,60px);align-items:start}.pn ul{list-style:none;margin:0;padding:0;display:grid}.pn li{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid rgba(245,238,219,.25)}.pn li img{width:52px;height:52px;border-radius:14px;object-fit:cover}.pn li span{flex:1}.pn li small{display:block;font-size:15px;opacity:.85}.pn li button{min-height:44px;background:none;border:0;color:var(--ouro);font:500 16px var(--c);cursor:pointer;text-decoration:underline}
@@ -181,9 +170,9 @@ form{display:grid;grid-template-columns:1fr 1fr;gap:18px}form>*{grid-column:span
 </main>
 
 <style>
-footer{background:var(--preto)}footer .pe{display:grid;grid-template-columns:auto 1fr 1fr 1fr;gap:32px clamp(28px,5vw,80px)}footer .pe>svg{width:110px;height:156px;color:var(--ouro)}footer .pe div{display:grid;gap:8px;align-content:start}footer a{text-underline-offset:4px;text-decoration-color:rgba(227,189,85,.6)}footer .fim{border-top:1px solid rgba(245,238,219,.3);margin-top:44px;padding-top:22px;display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;font-size:16px}
-@media(max-width:820px){footer .pe{grid-template-columns:1fr 1fr}footer .fim{padding-bottom:70px}}@media(max-width:480px){footer .pe{grid-template-columns:1fr}}
-#zap{position:fixed;right:16px;bottom:16px;z-index:60;width:82px;height:82px;display:grid;place-items:center;border-radius:50%;background:var(--verde);color:var(--creme);box-shadow:0 6px 24px rgba(0,0,0,.4);overflow:hidden}@media(max-width:600px){#zap{zoom:.82}}#zap svg{position:absolute;inset:0;width:100%;height:100%}#zap svg+svg{inset:25px;width:32px;height:32px}
+footer{background:var(--preto)}footer .faixa{padding-block:clamp(48px,6vw,90px)}footer .pe{display:grid;grid-template-columns:auto 1fr auto;gap:32px clamp(28px,5vw,80px)}footer .pe>svg{width:110px;height:156px;color:var(--ouro)}footer .pe div{display:grid;gap:8px;align-content:start}footer a{text-underline-offset:4px;text-decoration-color:rgba(227,189,85,.6)}footer .fim{border-top:1px solid rgba(245,238,219,.3);margin-top:44px;padding-top:22px;display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;font-size:16px}
+@media(max-width:820px){footer .pe{grid-template-columns:auto 1fr}footer .fim{padding-bottom:70px}}@media(max-width:480px){footer .pe{grid-template-columns:1fr}}
+#zap{position:fixed;right:16px;bottom:16px;z-index:60;width:62px;height:62px;display:grid;place-items:center;border-radius:50%;background:var(--verde);color:var(--creme);box-shadow:0 6px 24px rgba(0,0,0,.4);overflow:hidden}#zap svg{position:absolute;inset:0;width:100%;height:100%}#zap svg{inset:16px;width:30px;height:30px}
 dialog{border:0;padding:0;background:var(--verde);color:var(--creme);max-width:min(1000px,calc(100vw - 24px));width:100%;max-height:92svh;border-radius:36px;overflow:auto}dialog::backdrop{background:rgba(20,23,18,.8)}dialog[open]{animation:sobe .35s ease-out}@keyframes sobe{from{transform:translateY(24px)}}
 .x{position:absolute;right:14px;top:14px;z-index:2;width:46px;height:46px;border-radius:50%;border:0;background:var(--preto);color:var(--creme);font-size:24px;cursor:pointer}
 .det{display:grid;grid-template-columns:1fr 1fr}.det>img{width:100%;height:100%;object-fit:cover;min-height:300px}.det>div{padding:clamp(24px,4vw,48px);display:grid;gap:16px;align-content:center}.det h2{padding-right:40px}.det ul{margin:0;padding-left:20px;font-size:16px}
@@ -193,12 +182,9 @@ dialog{border:0;padding:0;background:var(--verde);color:var(--creme);max-width:m
 #diz{position:fixed;left:50%;bottom:26px;translate:-50% 0;z-index:80;background:var(--creme);color:var(--preto);border-radius:999px;padding:12px 24px;max-width:calc(100% - 32px)}
 @media(max-width:700px){.det{grid-template-columns:1fr}.det>img{max-height:340px}}
 </style>
-<footer><div class="faixa"><div class="pe"><svg viewBox="230 150 550 780" aria-hidden="true"><path class="marca" fill="currentColor" fill-rule="evenodd"/></svg>
-<div><h3>Santa &amp; Co</h3><span>Av. Luiz Xavier, 68, Galeria Tijucas</span><span>Centro, Curitiba, PR</span><a data-zap="Olá, Santa & Co! Vim pelo site." target="_blank" rel="noopener" class="fone"></a></div>
-<div><h3>Abas</h3><a href="#joias">Joias</a><a href="#tattoo">Tattoo</a><a href="#artes">Artes</a><a href="#equipe">Equipe</a></div>
-<div><h3>Atendimento</h3><a href="https://santastudio.com.br/titanio-termos-e-condicoes" target="_blank" rel="noopener">Termos e condições</a><a href="https://santastudio.com.br/politica-de-privacidade" target="_blank" rel="noopener">Política de privacidade</a><a href="https://santastudio.com.br/politica-de-reembolso" target="_blank" rel="noopener">Política de reembolso</a><a href="https://santastudio.com.br/depoimentos-google-maps" target="_blank" rel="noopener">Depoimentos</a><a href="https://www.facebook.com/share/185RowT1Cb/" target="_blank" rel="noopener">Facebook</a></div></div>
+<footer><div class="faixa"><div class="pe"><svg viewBox="230 150 550 780" aria-hidden="true"><path class="marca" fill="currentColor" fill-rule="evenodd"/></svg><div><span>Av. Luiz Xavier, 68, Galeria Tijucas, Curitiba</span><a data-zap="Olá, Santa & Co! Vim pelo site." target="_blank" rel="noopener" class="fone"></a></div><div><a href="https://santastudio.com.br/titanio-termos-e-condicoes" target="_blank" rel="noopener">Termos e condições</a><a href="https://santastudio.com.br/politica-de-privacidade" target="_blank" rel="noopener">Privacidade</a><a href="https://santastudio.com.br/politica-de-reembolso" target="_blank" rel="noopener">Reembolso</a></div></div>
 <div class="fim"><span>© 2026 Santa e Co. Todos os direitos reservados.</span><span>Desenhos e totens © Fabricio Soares.</span></div></div></footer>
-<a id="zap" data-zap="Olá, Santa & Co! Vim pelo site." target="_blank" rel="noopener" aria-label="Chamar no WhatsApp"><svg class="gira" viewBox="190 190 700 700" aria-hidden="true"><path class="anel" fill="#e3bd55"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3-.4-4.300-1.200l-.3-.2-3 .8.8-3-.2-.3A8.200 8.200 0 1 1 12 20.200Zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8-.2-.1-.4-.1-.6.100l-.8 1c-.1.200-.3.200-.5.100a6.700 6.700 0 0 1-3.300-2.900c-.2-.4.200-.4.700-1.300.1-.2 0-.3 0-.4l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.100-.7.300-.2.300-.9.900-.9 2.100s.9 2.400 1 2.600c.1.200 1.800 2.700 4.300 3.800 1.600.7 2.200.7 3 .6.500-.1 1.500-.6 1.700-1.200.2-.6.2-1.100.2-1.200l-.5-.6Z"/></svg></a>
+<a id="zap" data-zap="Olá, Santa & Co! Vim pelo site." target="_blank" rel="noopener" aria-label="Chamar no WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3-.4-4.300-1.200l-.3-.2-3 .8.8-3-.2-.3A8.200 8.200 0 1 1 12 20.200Zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8-.2-.1-.4-.1-.6.100l-.8 1c-.1.200-.3.200-.5.100a6.700 6.700 0 0 1-3.300-2.900c-.2-.4.200-.4.700-1.300.1-.2 0-.3 0-.4l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.100-.7.300-.2.300-.9.900-.9 2.100s.9 2.400 1 2.600c.1.200 1.800 2.700 4.300 3.800 1.600.7 2.200.7 3 .6.500-.1 1.500-.6 1.700-1.200.2-.6.2-1.100.2-1.200l-.5-.6Z"/></svg></a>
 <dialog id="det" aria-label="Detalhes da joia"></dialog>
 <dialog id="gav" aria-label="Sacola"><div><button class="x" type="button" data-fecha aria-label="Fechar">×</button><h2>Sacola</h2><ul id="sacL"></ul><p id="sacV">Sua sacola está vazia. Escolha uma joia para começar.</p><label id="sacE">Como quer receber?<select id="entrega"><option>Aplicar no estúdio</option><option>Retirar no estúdio</option><option>Combinar envio</option></select></label><p class="preco" id="sacT"></p><a class="bt" id="sacVai" target="_blank" rel="noopener">Fechar pedido no WhatsApp</a><small style="font-size:15px">Pagamento e disponibilidade são confirmados pela equipe na conversa.</small></div></dialog>
 <dialog id="luz" aria-label="Foto ampliada"></dialog>
@@ -251,14 +237,13 @@ let extra=lê('santa-painel',{produtos:{},equipe:{}}),db=null,assets=null;
 const junta=k=>{const x=extra[k],ids=new Set(C[k].map(i=>i.id));return[...C[k].map(i=>x[i.id]?{...i,...x[i.id]}:i),...Object.values(x).filter(i=>!ids.has(i.id))].filter(i=>!i.oculto)};
 const prods=()=>junta('produtos'),acha=id=>prods().find(p=>p.id===id);
 const fotoDe=p=>p.foto?`<img src="${e(p.foto)}" alt="${e(p.nome)}" loading="lazy">`:`<span class="sel"><svg viewBox="230 150 550 780" width="60%" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="${MARCA.d}"/></svg></span>`;
-const card=p=>`<article class="joia"><button class="ft${p.estoque>0?'':' fora'}" type="button" data-ver="${e(p.id)}" aria-label="Ver ${e(p.nome)}">${fotoDe(p)}</button><h3>${e(p.nome)}<span>${p.de?`<s>${rs(p.de)}</s>`:''}${rs(p.preco)}</span></h3>${p.estoque>0?`<button class="bt v" type="button" ${p.tamanhos?.length?'data-ver':'data-poe'}="${e(p.id)}">${p.tamanhos?.length?'Escolher tamanho':'Pôr na sacola'}</button>`:`<a class="bt v" target="_blank" rel="noopener" href="${zap('Olá, Santa & Co! Me avisem quando a joia '+p.nome+' voltar ao estoque?')}">Avise-me</a>`}</article>`;
-let filtro='';const semAc=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-const lista=()=>{const ps=prods(),q=semAc($('#busca').value),o=$('#ordem').value,usadas=C.colecoes.filter(c=>ps.some(p=>p.colecao===c.id));
+const card=p=>`<article class="joia"><button class="ft${p.estoque>0?'':' fora'}" type="button" data-ver="${e(p.id)}" aria-label="Ver ${e(p.nome)}">${fotoDe(p)}</button><h3>${e(p.nome)}<span>${p.de?`<s>${rs(p.de)}</s>`:''}${rs(p.preco)}</span></h3></article>`;
+const D4=['tisifone','hefesto','selene','mirzam'];let filtro='';const semAc=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const lista=()=>{const ps=prods(),q=semAc($('#busca').value),usadas=C.colecoes.filter(c=>ps.some(p=>p.colecao===c.id));
   $('#chips').innerHTML=[{id:'',nome:'Todas'},...usadas].map(c=>`<button class="chip" type="button" data-f="${e(c.id)}" aria-pressed="${filtro===c.id}">${e(c.nome)}</button>`).join('');
   $('#lista').innerHTML=usadas.filter(c=>!filtro||c.id===filtro).map(c=>{let v=ps.filter(p=>p.colecao===c.id&&(!q||semAc(p.nome+' '+p.pedra+' '+c.nome).includes(q)));
-    if(o==='e')v.sort((a,b)=>(b.estoque>0)-(a.estoque>0));else if(o)v.sort((a,b)=>(a.preco-b.preco)*o);
-    return v.length?`<section class="faixa col" data-c="${e(c.id)}"><div class="topo"><div><h2>${e(c.nome)}</h2><p>${e(c.texto)}</p></div></div><div class="grade">${v.map(card).join('')}</div></section>`:''}).join('')||'<div class="faixa"><p>Nenhuma joia com esse nome. Limpe a busca ou pergunte no WhatsApp.</p></div>';
-  $('#destaques').innerHTML=ps.filter(p=>p.estoque>0).slice(0,12).map(card).join('')};
+    return v.length?`<section class="faixa col" data-c="${e(c.id)}"><div class="topo"><div><h2>${e(c.nome)}</h2></div></div><div class="grade">${v.map(card).join('')}</div></section>`:''}).join('')||'<div class="faixa"><p>Nenhuma joia com esse nome. Limpe a busca ou pergunte no WhatsApp.</p></div>';
+  $('#destaques').innerHTML=ps.filter(p=>p.estoque>0).sort((a,b)=>D4.includes(b.id)-D4.includes(a.id)).slice(0,4).map(card).join('')};
 const gente=()=>{const g=junta('equipe'),d=g.find(x=>x.dono);const ig=x=>x.insta?`<a class="bt v" href="https://www.instagram.com/${encodeURIComponent(x.insta)}" target="_blank" rel="noopener">@${e(x.insta)}</a>`:'';
   $('#dono').innerHTML=d?`<img src="${e(d.foto)}" alt="${e(d.nome)}, de terno preto"><div><h2>${e(d.nome)}</h2><p class="cargo">${e(d.papel)}</p><p>${e(d.texto)}</p><div class="linha"><a class="bt" href="#marcar">Marcar com ${e(d.nome.split(' ')[0])}</a>${ig(d)}</div></div>`:'';
   $('#gente').innerHTML=g.filter(x=>!x.dono).map(x=>`<article><div class="rt">${x.foto?`<img src="${e(x.foto)}" alt="${e(x.nome)}" loading="lazy">`:totem(x.totem||'caipora')}</div><h3>${e(x.nome)}</h3><p class="cargo">${e(x.papel)}</p><p>${e(x.texto)}</p>${ig(x)}</article>`).join('')+(podeEditar?`<article class="vaga"><div class="rt">${totem('caipora')}</div><h3>Próximo colaborador</h3><p>Só você vê este espaço. Coloque nome, função e foto pelo painel.</p><a class="bt v" href="#painel">Adicionar</a></article>`:'')};
@@ -276,20 +261,20 @@ const ver=id=>{const p=acha(id);if(!p)return;const ok=p.estoque>0;$('#det').inne
 /* ---------- partes fixas ---------- */
 $$('[data-totens]').forEach(x=>x.innerHTML=Object.keys(T).map(k=>`<button class="totem" type="button" data-totem="${k}" aria-label="Reservar o totem ${NOMES[k]}">${totem(k)}${NOMES[k]}</button>`).join(''));
 $('#agTotem').insertAdjacentHTML('beforeend',Object.values(NOMES).map(n=>`<option value="${n}">Totem ${n}</option>`).join(''));
-$('#obras').innerHTML=[['textura','Texturas','Formas autênticas de preenchimento.','Rosto em hachuras tatuado na mão'],['paralelo','Paralelismo','Linhas que acompanham o contorno do rosto e do pescoço.','Tatuagem de linhas curvas no rosto e pescoço'],['simetria','Simetrias','Paralelas com o eixo central do seu corpo.','Tatuagem simétrica no pescoço e rosto, de perfil']].map(o=>`<div class="obra" style="border:0;padding:0"><button type="button" data-luz="img/${o[0]}.jpg" aria-label="Ampliar: ${o[3]}"><img src="img/${o[0]}.jpg" alt="${o[3]}" loading="lazy"></button><h3>${o[1]}</h3><p>${o[2]}</p></div>`).join('');
-$$('.fone').forEach(x=>x.textContent=C.contato.telefone);$('#tel').href='tel:+'+C.contato.whatsapp;$$('[data-zap]').forEach(x=>x.href=zap(x.dataset.zap));
+$('#obras').innerHTML=[['textura','Texturas','Formas autênticas de preenchimento.','Rosto em hachuras tatuado na mão'],['paralelo','Paralelismo','Linhas que acompanham o contorno do rosto e do pescoço.','Tatuagem de linhas curvas no rosto e pescoço'],['simetria','Simetrias','Paralelas com o eixo central do seu corpo.','Tatuagem simétrica no pescoço e rosto, de perfil']].map(o=>`<div class="obra" style="border:0;padding:0"><button type="button" data-luz="img/${o[0]}.jpg" aria-label="Ampliar: ${o[3]}"><img src="img/${o[0]}.jpg" alt="${o[3]}" loading="lazy"></button><h3>${o[1]}</h3></div>`).join('');
+$$('.fone').forEach(x=>x.textContent=C.contato.telefone);$$('[data-zap]').forEach(x=>x.href=zap(x.dataset.zap));
 
 /* ---------- agenda ---------- */
 const hoje=new Date();$('#agDia').min=[hoje.getFullYear(),hoje.getMonth()+1,hoje.getDate()].map(v=>String(v).padStart(2,'0')).join('-');
 const agenda=()=>{const v=i=>$('#'+i).value.trim(),s=$('#servico [aria-pressed=true]').textContent,tat=s==='Tatuagem';$('#agCmV').textContent=v('agCm')+' cm';for(const i of['agTotem','agCm'])$('#'+i).closest('label').hidden=!tat;
-  const m=[`Olá, Santa & Co!${v('agNome')?' Aqui é '+v('agNome')+'.':''} Quero marcar: ${s.toLowerCase()}.`,tat&&v('agTotem')&&'Desenho: totem '+v('agTotem'),v('agLugar')&&'Lugar: '+v('agLugar'),tat&&'Tamanho: cerca de '+v('agCm')+' cm',(v('agDia')||v('agHora')!=='Tanto faz')&&'Preferência: '+[v('agDia').split('-').reverse().join('/'),v('agHora')].filter(Boolean).join(', '),v('agIdeia')&&'Ideia: '+v('agIdeia')].filter(Boolean).join('\n');$('#agMsg').textContent=m;$('#agVai').href=zap(m)};
+  const m=[`Olá, Santa & Co!${v('agNome')?' Aqui é '+v('agNome')+'.':''} Quero marcar: ${s.toLowerCase()}.`,tat&&v('agTotem')&&'Desenho: totem '+v('agTotem'),v('agLugar')&&'Lugar: '+v('agLugar'),tat&&'Tamanho: cerca de '+v('agCm')+' cm',v('agDia')&&'Dia de preferência: '+v('agDia').split('-').reverse().join('/'),v('agIdeia')&&'Ideia: '+v('agIdeia')].filter(Boolean).join('\n');$('#agVai').href=zap(m)};
 $('#agenda').addEventListener('input',agenda);$('#agenda').onsubmit=ev=>ev.preventDefault();
 $('#agVai').onclick=ev=>{for(const[i,t]of[['agNome','Escreva seu nome para o estúdio saber quem é.'],['agLugar','Diga o lugar do corpo antes de enviar.']])if(!$('#'+i).value.trim()){ev.preventDefault();$('#agAviso').textContent=t;$('#'+i).focus();return}$('#agAviso').textContent='Agora é só enviar a mensagem no WhatsApp.'};
 $('#servico').onclick=ev=>{const b=ev.target.closest('button');if(b){for(const x of $('#servico').children)x.setAttribute('aria-pressed',x===b);agenda()}};
 
 /* ---------- abas ---------- */
 const ABAS=['inicio','joias','tattoo','artes','equipe','contato','painel'],LOAD={inicio:'due',joias:'caruara',tattoo:'duende',artes:'romaozinho',equipe:'caipora',contato:'cupendiepes',painel:'due'};let atual='';
-const mostra=(v,alvo)=>{$$('[data-v]').forEach(x=>x.hidden=!x.dataset.v.split(' ').includes(v));$$('header nav a').forEach(a=>a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));atual=v;(alvo?$(alvo):document.body).scrollIntoView({behavior:'instant'});if(!alvo)scrollTo({top:0,behavior:'instant'});$('header nav [aria-current]')?.scrollIntoView({block:'nearest',inline:'center',behavior:'instant'})};
+const mostra=(v,alvo)=>{$$('[data-v]').forEach(x=>x.hidden=!x.dataset.v.split(' ').includes(v));$$('header nav a').forEach(a=>a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));atual=v;$('#zap').hidden=v==='contato';(alvo?$(alvo):document.body).scrollIntoView({behavior:'instant'});if(!alvo)scrollTo({top:0,behavior:'instant'});$('header nav [aria-current]')?.scrollIntoView({block:'nearest',inline:'center',behavior:'instant'})};
 const rota=()=>{let h=location.hash.slice(1),alvo='';if(h==='marcar'){h='tattoo';alvo='#marcar'}if(!ABAS.includes(h)||(h==='painel'&&!podeEditar))h='inicio';$$('dialog[open]').forEach(d=>d.close());
   if(h===atual||!atual||calmo)return mostra(h,alvo);const c=$('#troca');c.innerHTML=totem(LOAD[h]);c.style.color='var(--creme)';c.classList.remove('vai');void c.offsetWidth;c.classList.add('vai');setTimeout(()=>mostra(h,alvo),330)};
 addEventListener('hashchange',rota);
@@ -301,9 +286,9 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('button,a');if(
   if(d.totem){$('#agTotem').value=NOMES[d.totem];$('#servico').children[0].click();location.hash='marcar';if(atual==='tattoo')rota();diz('Totem '+NOMES[d.totem]+' escolhido')}
   if(d.luz){$('#luz').innerHTML=`<button class="x" type="button" data-fecha aria-label="Fechar">×</button><img src="${d.luz}" alt="">`;$('#luz').showModal()}
   if(d.ed)edita(...d.ed.split('|'));if(d.oc)salva(d.oc.split('|')[0],{...(extra[d.oc.split('|')[0]][d.oc.split('|')[1]]||{}),id:d.oc.split('|')[1],oculto:true})});
-$('#sac').onclick=()=>$('#gav').showModal();$('#entrega').onchange=sacola;$('#busca').oninput=lista;$('#ordem').onchange=lista;
+$('#sac').onclick=()=>$('#gav').showModal();$('#entrega').onchange=sacola;$('#busca').oninput=lista;
 const copia=(t,ok)=>navigator.clipboard?.writeText(t).then(()=>diz(ok),()=>diz('Não deu para copiar neste navegador'));
-$('#copiaFone').onclick=()=>copia(C.contato.telefone,'Número copiado');
+
 
 /* ---------- painel ---------- */
 const nº=s=>{const v=parseFloat(String(s).replace(/\s|R\$/g,'').replace(/\.(?=\d{3}(\D|$))/g,'').replace(',','.'));return isFinite(v)?v:0};
