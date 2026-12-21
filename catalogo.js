@@ -283,10 +283,19 @@ window.CATALOGO={
   },
   {
    "id": "mezalluna",
-   "nome": "Mezalluna",
-   "papel": "",
+   "nome": "Mezzaluna",
+   "papel": "Tatuador",
+   "insta": "mezzalunattt",
+   "foto": "img/mezzaluna.jpg",
+   "credito": "Giovanna Alejandra",
    "totem": "caruara",
-   "texto": ""
+   "texto": "Tattoos à mão livre, do cybertribal aos elementos orientais.",
+   "obras": [
+    {"foto": "img/mz-dragao.jpg", "nome": "Ornamental dragon", "alt": "Dragão e sol tatuados no braço"},
+    {"foto": "img/mz-lirios.jpg", "nome": "Suminagashi flowers", "alt": "Lírios e faixas pretas onduladas tatuados no quadril"},
+    {"foto": "img/mz-estrelas.jpg", "nome": "Darkness stars", "alt": "Estrelas e formas cybertribais tatuadas nas duas mãos"},
+    {"foto": "img/mz-amor.jpg", "nome": "Amor atirado pelas costas", "nota": "Arte de Susano Corrêa", "alt": "Figura azul atravessada por uma flor, tatuada nas costas"}
+   ]
   }
  ]
 };
