@@ -23,7 +23,6 @@ window.CATALOGO={
   }
  ],
  "videos": [
-  {"link": "https://www.instagram.com/reel/Dfz34K4yk6q/", "nome": "Bodymod", "por": ["raladopiercer", "mezzalunattt"], "capa": "img/video-bodymod.jpg", "alt": "Profissional de avental, touca e máscara durante um procedimento"},
   {"link": "https://www.instagram.com/reel/DWwaAieDoDA/", "nome": "Tattoo de perto", "por": ["o.fabricio.soares"], "capa": "img/video-lobo.jpg", "alt": "Tatuagem em linhas pretas de um animal peludo no braço"}
  ],
  "colecoes": [
