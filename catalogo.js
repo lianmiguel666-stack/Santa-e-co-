@@ -282,13 +282,6 @@ window.CATALOGO={
    "texto": ""
   },
   {
-   "id": "santa",
-   "nome": "Santa",
-   "papel": "",
-   "totem": "due",
-   "texto": ""
-  },
-  {
    "id": "mezalluna",
    "nome": "Mezalluna",
    "papel": "",
