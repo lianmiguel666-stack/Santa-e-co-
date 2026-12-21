@@ -4,24 +4,33 @@
 <meta charset="utf-8">
 <title>Santa & Co</title>
 <meta name="claude:search" content="Loja e estúdio Santa & Co, em Curitiba: joias de titânio para piercing e tatuagem à mão livre. A pessoa escolhe joias, monta a sacola, marca tattoo ou perfuração e fecha pelo WhatsApp. Abertura com uma cobra que morde o próprio rabo e vira o S da marca. Verde-oliva, dourado e creme, com abas de joias, tattoo, artes, equipe e contato.">
+<meta name="author" content="Lian Evangelista">
+<meta name="description" content="Joias de titânio para piercing e tatuagem à mão livre no Centro de Curitiba. Compre e marque pelo WhatsApp.">
+<meta property="og:title" content="Santa &amp; Co">
+<meta property="og:description" content="Joias de titânio e tatuagem à mão livre em Curitiba">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lianmiguel666-stack.github.io/Santa-e-co-/">
+<meta property="og:image" content="https://lianmiguel666-stack.github.io/Santa-e-co-/img/capa-link.png">
+<meta name="theme-color" content="#3b4c30">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon.png" sizes="64x64" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
-@font-face{font-family:"Italiana";src:url(fonts/italiana.woff2) format("woff2");font-display:swap}
-@font-face{font-family:"Jost";src:url(fonts/jost.woff2) format("woff2");font-weight:100 900;font-display:swap}
-/* Santa & Co: verde do S, dourado da cobra, creme e cáqui dos totens. Letra Italiana, a mesma família de traço dos posts. */
-:root{color-scheme:dark;--fundo:#263120;--verde:#3b4c30;--oliva:#5f7257;--ouro:#e3bd55;--creme:#f5eedb;--caqui:#74654a;--preto:#141712;--t:"Italiana","Didot","Bodoni MT",serif;--c:"Jost","Century Gothic","Futura",sans-serif}
+@font-face{font-family:"Hedvig";src:url(fonts/hedvig.woff2) format("woff2");font-display:swap}
+/* Santa & Co: verde do S, dourado da cobra, creme e cáqui dos totens. Letra Hedvig Letters Serif, a mesma do santastudio.com.br. */
+:root{color-scheme:dark;--fundo:#263120;--verde:#3b4c30;--oliva:#5f7257;--ouro:#e3bd55;--creme:#f5eedb;--caqui:#74654a;--preto:#141712;--t:"Hedvig","Iowan Old Style","Georgia",serif;--c:"Hedvig","Iowan Old Style","Georgia",serif}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 html{scroll-padding-top:84px;scroll-behavior:smooth;background:var(--fundo)}
 body{margin:0;background:var(--fundo);color:var(--creme);font:18px/1.6 var(--c);overflow-x:clip}
 img{max-width:100%;display:block}a{color:inherit}p,h1,h2,h3{margin:0}p{max-width:62ch}
 h1,h2,h3{font-family:var(--t);font-weight:400;line-height:1.05;text-wrap:balance}
-h1,h2{font-size:clamp(42px,6vw,84px)}h3{font-size:clamp(26px,2.2vw,34px)}
+h1,h2{font-size:clamp(36px,4.8vw,68px);letter-spacing:-.015em}h3{font-size:clamp(22px,1.9vw,28px)}
 .faixa{padding:clamp(64px,10vw,150px) max(5vw,20px)}.faixa>*{max-width:1480px;margin-inline:auto}
 .topo{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 40px;margin-bottom:clamp(32px,4.6vw,72px)}.topo>div{display:grid;gap:12px}
-.bt{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:10px 26px;border-radius:999px;border:1px solid var(--ouro);background:var(--ouro);color:var(--preto);font:500 17px var(--c);text-decoration:none;cursor:pointer;transition:background .2s,color .2s,transform .2s}
+.bt{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:10px 26px;border-radius:999px;border:1px solid var(--ouro);background:var(--ouro);color:var(--preto);font:400 17px var(--c);text-decoration:none;cursor:pointer;transition:background .2s,color .2s,transform .2s}
 .bt:hover{transform:translateY(-2px)}.bt.v{background:transparent;color:var(--creme)}.bt.v:hover{background:var(--ouro);color:var(--preto)}.bt:disabled{opacity:.45;cursor:default;transform:none}
 .linha{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 :focus-visible{outline:2px solid var(--ouro);outline-offset:3px}
+@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){.sobe,.joia:not(.aberta),.totem,.obra,.gente article,.voz,.portal,.dono>div>*{animation:entra linear both;animation-timeline:view();animation-range:entry 0% entry 45%}@keyframes entra{from{opacity:.15;transform:translateY(46px)}}}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -33,8 +42,7 @@ h1,h2{font-size:clamp(42px,6vw,84px)}h3{font-size:clamp(26px,2.2vw,34px)}
 #abre .palco{position:relative;width:min(74vw,58svh);aspect-ratio:1}
 #abre canvas,#abre svg{position:absolute;inset:0;width:100%;height:100%}
 #abre svg{opacity:0;transition:opacity .35s}#abre.s svg{opacity:1}#abre.s canvas{opacity:0;transition:opacity .5s .2s}
-#abre b{font:400 clamp(40px,8vw,68px)/1 var(--t);color:var(--ouro);opacity:0;transform:translateY(14px);transition:.7s}
-#abre.s b{opacity:1;transform:none}#abre small{position:absolute;bottom:28px;font-size:15px;opacity:.8}
+#abre b{font:400 clamp(42px,8vw,76px)/1.1 var(--t);letter-spacing:-.02em;color:var(--ouro);display:flex;white-space:pre;overflow:hidden;min-height:1.15em}#abre b i{font-style:normal;transform:translateY(110%);transition:transform .7s cubic-bezier(.2,.9,.2,1)}#abre.s b i{transform:none}#abre small{position:absolute;bottom:28px;font-size:15px;opacity:.8}
 #troca{position:fixed;inset:0;z-index:90;display:grid;place-items:center;background:var(--caqui);pointer-events:none;transform:translateY(101%)}
 #troca:not(.vai){display:none}#troca.vai{animation:cortina 1.05s cubic-bezier(.7,0,.25,1) both}
 #troca svg{width:min(56vw,300px);height:auto;overflow:visible}
@@ -43,33 +51,44 @@ h1,h2{font-size:clamp(42px,6vw,84px)}h3{font-size:clamp(26px,2.2vw,34px)}
 @keyframes cortina{0%{transform:translateY(101%)}28%,72%{transform:none}100%{transform:translateY(-101%)}}
 @media (prefers-reduced-motion:reduce){#troca{display:none}}
 </style>
-<div id="abre" role="button" tabindex="0" aria-label="Pular abertura"><div class="palco"><canvas id="cobra" width="1080" height="1080"></canvas><svg viewBox="0 0 1080 1080" aria-hidden="true"><path class="marca" fill="#e3bd55" fill-rule="evenodd"/></svg></div><b>Santa &amp; Co</b><small>Toque para pular</small></div>
+<div id="abre" role="button" tabindex="0" aria-label="Pular abertura"><div class="palco"><canvas id="cobra" width="1080" height="1080"></canvas><svg viewBox="0 0 1080 1080" aria-hidden="true"><defs><linearGradient id="luzS" gradientUnits="userSpaceOnUse" x1="-500" y1="0" x2="-100" y2="250"><stop offset="0" stop-color="#e3bd55"/><stop offset=".5" stop-color="#fff6d6"/><stop offset="1" stop-color="#e3bd55"/></linearGradient></defs><path class="marca" fill="url(#luzS)" fill-rule="evenodd"/></svg></div><b aria-label="Santa &amp; Co"></b><small>Toque para pular</small></div>
 <div id="troca" aria-hidden="true"></div>
 
 <style>
-header{position:sticky;top:0;z-index:50;background:var(--fundo);display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);min-height:72px}
-header .logo{display:flex;align-items:center;gap:8px;font:400 29px/1 var(--t);color:var(--ouro);text-decoration:none;white-space:nowrap}
-header .logo svg{width:44px;height:50px}
-header nav{display:flex;gap:4px;margin-left:auto}
-header nav a{padding:10px 13px;text-decoration:none;border-bottom:2px solid transparent}
-header nav a:hover,header nav a[aria-current]{color:var(--ouro);border-color:var(--ouro)}
-#sac{flex:none;min-height:46px;padding:6px 18px}#sac i{font-style:normal;font-weight:600;font-variant-numeric:tabular-nums}
-@media(max-width:900px){header{flex-wrap:wrap;gap:6px 12px;padding-bottom:0}#sac{margin-left:auto}header nav{order:3;width:calc(100% + 32px);margin:0 -16px;padding:0 12px;overflow-x:auto;scrollbar-width:none}header nav a{flex:none;padding:11px 12px}html{scroll-padding-top:128px}}
+.faixa-p{overflow:hidden;background:var(--ouro);color:var(--preto);font-size:16px}.anda{display:flex;width:max-content;animation:anda 38s linear infinite}.anda span{padding:9px 0;white-space:nowrap}.anda i{font-style:normal;padding:0 26px}.faixa-p:hover .anda,.linhas>div:hover .anda{animation-play-state:paused}@keyframes anda{to{transform:translateX(-50%)}}
+header{position:sticky;top:0;z-index:50;background:var(--verde);display:flex;align-items:center;gap:24px;padding:10px max(5vw,16px);min-height:78px}
+header .logo{display:flex;align-items:center;gap:8px;font:400 30px/1 var(--t);color:var(--ouro);text-decoration:none;white-space:nowrap}header .logo svg{width:44px;height:52px}
+#menu{margin-left:auto}#menu ul{list-style:none;margin:0;padding:0}#menu>ul{display:flex;gap:2px}#menu li{position:relative}
+#menu a,#menu button{display:block;padding:11px 13px;background:none;border:0;color:var(--creme);font:17px/1.3 var(--c);text-decoration:none;cursor:pointer;text-align:left;white-space:nowrap}
+#menu a:hover,#menu button:hover,#menu a[aria-current],#menu .aqui>button{color:var(--ouro)}
+#menu button::after{content:"";display:inline-block;width:7px;height:7px;margin:0 2px 3px 10px;border:solid currentColor;border-width:0 1.5px 1.5px 0;rotate:45deg;transition:rotate .25s}#menu button[aria-expanded=true]::after{rotate:225deg;margin-bottom:0}
+#sac{flex:none;min-height:46px;padding:6px 18px}#sac i{font-style:normal}#abreMenu{display:none}
+@media(min-width:1061px){#menu li ul{position:absolute;left:0;top:100%;min-width:240px;padding:10px;background:var(--fundo);border-radius:0 0 22px 22px;opacity:0;visibility:hidden;transform:translateY(-10px);transition:.22s}#menu li:last-child ul{left:auto;right:0}#menu li:hover>ul,#menu li:focus-within>ul{opacity:1;visibility:visible;transform:none}}
+@media(max-width:1060px){header{min-height:70px}#sac{margin-left:auto}#abreMenu{display:grid;place-items:center;width:48px;height:48px;border:0;background:none;cursor:pointer;padding:0}#abreMenu span,#abreMenu span::before{content:"";display:block;width:26px;height:2px;background:var(--ouro);transition:.25s}#abreMenu span{translate:0 -4px}#abreMenu span::before{translate:0 9px}#abreMenu[aria-expanded=true] span{rotate:45deg;translate:0 0}#abreMenu[aria-expanded=true] span::before{rotate:-90deg;translate:0 0}
+#menu{position:absolute;left:0;right:0;top:100%;height:calc(100dvh - 70px);overflow:auto;background:var(--fundo);padding:20px max(5vw,20px) 90px;visibility:hidden;opacity:0;transform:translateY(-16px);transition:.28s}#menu.on{visibility:visible;opacity:1;transform:none}#menu>ul{display:grid}#menu>ul>li{border-bottom:1px solid rgba(245,238,219,.2)}#menu>ul>li>a,#menu>ul>li>button{width:100%;font-size:29px;padding:16px 0}#menu li ul{display:none;padding:0 0 16px 16px}#menu button[aria-expanded=true]+ul{display:block}#menu li ul a{font-size:20px;padding:10px 0}}
+@media(max-width:420px){header{gap:8px}header .logo{font-size:25px}#sac{padding:6px 14px}}
 </style>
+<div class="faixa-p" data-promo><div class="anda"></div></div>
 <header>
   <a class="logo" href="#inicio"><svg viewBox="230 150 550 780" aria-hidden="true"><path class="marca" fill="currentColor" fill-rule="evenodd"/></svg>Santa &amp; Co</a>
-  <nav aria-label="Abas"><a href="#joias">Joias</a><a href="#tattoo">Tattoo</a><a href="#artes">Artes</a><a href="#equipe">Equipe</a><a href="#contato">Contato</a><a href="#painel" id="abaPainel" hidden>Painel</a></nav>
+  <nav id="menu" aria-label="Menu"><ul>
+    <li><button type="button" aria-expanded="false">Joias</button><ul id="mCol"></ul></li>
+    <li><a href="#tattoo">Tattoo</a></li><li><a href="#artes">Artes</a></li><li><a href="#equipe">Equipe</a></li><li><a href="#avaliacoes">Avaliações</a></li><li><a href="#contato">Contato</a></li>
+    <li id="abaPainel" hidden><a href="#painel">Painel</a></li>
+    <li><button type="button" aria-expanded="false">Termos</button><ul><li><a href="#termos">Termos e condições</a></li><li><a href="#privacidade">Política de privacidade</a></li><li><a href="#reembolso">Troca e reembolso</a></li></ul></li>
+  </ul></nav>
   <button class="bt v" id="sac" type="button">Sacola <i id="sacN">0</i></button>
+  <button id="abreMenu" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><span></span></button>
 </header>
 
 <main>
 <style>
-.porta{position:relative;display:grid;grid-template-columns:1fr 1fr;height:calc(100svh - 72px);min-height:520px}
+.porta{position:relative;display:grid;grid-template-columns:1fr 1fr;height:calc(100svh - 122px);min-height:520px}
 .porta a{position:relative;overflow:hidden;display:grid;align-content:end;gap:8px;padding:clamp(24px,4vw,60px);text-decoration:none;color:var(--creme);background:var(--preto)}
 .porta img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:respira 14s ease-in-out infinite alternate}
 .porta a::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,23,18,.05) 35%,rgba(20,23,18,.88))}
-.porta a>*:not(img){position:relative;z-index:1}.porta strong{font:400 clamp(68px,12vw,190px)/.92 var(--t)}
-.porta em{font-style:normal;font-size:18px;max-width:32ch}.porta u{text-decoration-color:var(--ouro);text-underline-offset:7px;text-decoration-thickness:2px;padding-top:6px;font-weight:500}
+.porta a>*:not(img){position:relative;z-index:1}.porta strong{font:400 clamp(64px,10.5vw,168px)/.95 var(--t);letter-spacing:-.03em;animation:chega .9s cubic-bezier(.2,.8,.2,1) both}@keyframes chega{from{transform:translateY(40%);opacity:0}}
+.porta em{font-style:normal;font-size:18px;max-width:32ch}.porta u{text-decoration-color:var(--ouro);text-underline-offset:7px;text-decoration-thickness:2px;padding-top:6px;font-weight:400}
 @keyframes respira{to{transform:scale(1.07)}}
 @media(max-width:700px){.porta{grid-template-columns:1fr;grid-template-rows:1fr 1fr;height:calc(100svh - 122px);min-height:540px}}
 </style>
@@ -94,37 +113,57 @@ header nav a:hover,header nav a[aria-current]{color:var(--ouro);border-color:var
 .totem svg{width:100%;height:auto;overflow:visible}.totem:hover{color:#fff}
 @media(max-width:600px){.seis{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 28px}}
 </style>
-<section class="faixa" data-v="inicio"><div class="topo"><h2>Joias em destaque</h2><a class="bt v" href="#joias">Ver todas</a></div><div class="grade quatro" id="destaques"></div></section>
+<style>
+.linhas{overflow:hidden;padding:clamp(28px,4vw,56px) 0;background:var(--fundo)}.linhas>div{font:400 clamp(34px,5.4vw,82px)/1.15 var(--t);letter-spacing:-.02em}.linhas>div+div .anda{animation-direction:reverse;animation-duration:56s;color:rgba(227,189,85,.34)}.linhas .anda{animation-duration:46s;color:var(--ouro)}.linhas .anda span{padding:4px 0}
+</style>
+<div class="linhas" data-v="inicio" data-promo aria-hidden="true"><div><div class="anda"></div></div><div><div class="anda"></div></div></div>
+<section class="faixa" data-v="inicio"><div class="topo"><h2 class="sobe">Joias em destaque</h2><a class="bt v" href="#joias">Ver todas</a></div><div class="grade quatro" id="destaques"></div></section>
 <section class="faixa totens" data-v="artes"><div class="topo"><div><h1>Totens</h1><p>Desenhos de Fabricio Soares inspirados no folclore brasileiro. Toque em um para reservar.</p></div></div><div class="seis" data-totens></div></section>
 
 <style>
 .pil{display:grid;gap:28px;justify-items:start}.dono{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);background:var(--preto)}
 .dono>img{width:100%;height:100%;max-height:1000px;object-fit:cover;object-position:50% 20%}
 .dono>div{padding:clamp(36px,6vw,88px) max(5vw,20px);display:grid;gap:20px;align-content:center;justify-items:start}
-.dono h2{font-size:clamp(52px,8vw,124px)}.dono .cargo{color:var(--ouro);font-size:20px}
+.dono h2{font-size:clamp(46px,6.4vw,100px)}.dono .cargo{color:var(--ouro);font-size:20px}
 .zelo{background:var(--verde)}.tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(22px,3vw,44px)}.tres>div{display:grid;gap:10px;align-content:start;border-top:1px solid var(--creme);padding-top:20px}
 @media(max-width:820px){.dono,.tres{grid-template-columns:minmax(0,1fr)}.dono>img{max-height:520px}}
 </style>
 <section class="dono" data-v="inicio equipe" id="dono"></section>
+<style>
+.vozes{background:var(--oliva)}.nota{display:flex;align-items:center;gap:clamp(18px,3vw,40px);flex-wrap:wrap}.nota b{font:400 clamp(88px,13vw,200px)/.85 var(--t);letter-spacing:-.04em}.estrelas{display:flex;gap:6px}.estrelas svg{width:clamp(26px,3vw,40px);animation:brilha .6s cubic-bezier(.2,1.6,.4,1) both}@keyframes brilha{from{transform:scale(0) rotate(-70deg)}}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,2.6vw,36px)}.voz{margin:0;background:var(--fundo);border-radius:36px;padding:clamp(26px,3vw,44px);display:grid;gap:22px;align-content:space-between;transition:translate .3s}.voz:hover{translate:0 -6px}.voz p{font-size:clamp(20px,1.7vw,26px);line-height:1.4}.voz a{font-size:16px;text-decoration-color:var(--ouro);text-underline-offset:5px}
+@media(max-width:820px){.trio{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="faixa vozes" data-v="inicio avaliacoes"><div class="topo"><div><h2 class="sobe">Quem passou pela Santa</h2></div><div class="nota"><b>5,0</b><div><span class="estrelas" aria-hidden="true"></span><p>226 avaliações no Google</p></div></div></div><div class="trio" id="vozes"></div><div class="linha" style="margin-top:36px"><a class="bt" href="https://share.google/VtNn7HvveK9SlHysS" target="_blank" rel="noopener">Ver todas no Google</a></div></section>
 
 
 <style>
-.col+.col{padding-top:0}.cab{padding:clamp(56px,8vw,130px) max(5vw,20px) clamp(28px,4vw,56px)}.cab>*{max-width:1480px;margin-inline:auto}.cab h1,.totens h1{font-size:clamp(68px,12vw,190px);line-height:.92}.cab p{font-size:19px;margin-top:16px}
+.col+.col{padding-top:0}.cab{padding:clamp(56px,8vw,130px) max(5vw,20px) clamp(28px,4vw,56px)}.cab>*{max-width:1480px;margin-inline:auto}.cab h1,.totens h1{letter-spacing:-.03em;font-size:clamp(56px,9vw,140px);line-height:.92}.cab p{font-size:19px;margin-top:16px}
 .filtro{padding:0 max(5vw,20px)}.filtro>div{max-width:1480px;margin:auto;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .chip{min-height:44px;padding:6px 18px;border-radius:999px;border:1px solid rgba(245,238,219,.45);background:none;color:var(--creme);font:16px var(--c);cursor:pointer}.chip[aria-pressed=true]{background:var(--creme);color:var(--preto);border-color:var(--creme)}
 input,select,textarea{width:100%;min-height:48px;padding:10px 16px;border-radius:14px;border:1px solid rgba(245,238,219,.4);background:rgba(20,23,18,.35);color:var(--creme);font:17px var(--c)}select option{background:var(--preto)}::placeholder{color:rgba(245,238,219,.65)}textarea{min-height:110px;resize:vertical}
 .filtro input{flex:0 1 320px;width:auto;margin-left:auto}@media(max-width:700px){.filtro input{flex:1 1 100%}}.filtro+div .col:first-child{padding-top:clamp(40px,5vw,80px)}
 .grade{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(40px,5vw,80px) clamp(20px,3vw,48px)}@media(min-width:901px){.quatro{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:700px){.grade{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 14px}.joia .ft{border-radius:30px}.joia h3{display:grid;gap:2px}}
 </style>
-<div data-v="joias"><div class="cab"><h1>Joias</h1><p>Titânio grau implante. Escolha a peça e feche pelo WhatsApp.</p></div>
-<div class="filtro"><div><span class="linha" id="chips"></span><input id="busca" type="search" placeholder="Buscar joia" aria-label="Buscar joia"></div></div>
-<div id="lista"></div></div>
+<style>
+.portais{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.6vw,24px)}.portal{position:relative;aspect-ratio:3/4;border-radius:44px;overflow:hidden;display:grid;align-content:end;padding:clamp(22px,2.6vw,40px);text-decoration:none;color:var(--creme);background:var(--preto)}.portal img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.8,.2,1)}.portal:hover img{transform:scale(1.08)}.portal::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(20,23,18,.85))}.portal>*:not(img){position:relative;z-index:1}.portal strong{font:400 clamp(38px,4.6vw,72px)/1 var(--t);letter-spacing:-.02em}
+@media(max-width:700px){.portais{grid-template-columns:minmax(0,1fr)}.portal{aspect-ratio:16/11;border-radius:34px}}
+.volta{display:inline-block;margin-bottom:18px;text-decoration-color:var(--ouro);text-underline-offset:6px}
+/* cartão aberto: a compra acontece aqui */
+.grade{grid-auto-flow:dense}.joia.aberta{grid-column:1/-1;position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:0;background:var(--verde);border-radius:44px;overflow:hidden;scroll-margin-top:96px;animation:abreC .5s cubic-bezier(.2,.8,.2,1) both}@keyframes abreC{from{opacity:.3;transform:translateY(26px) scale(.97)}}
+.aberta>img{width:100%;height:100%;object-fit:cover;min-height:320px}.aberta .cp{padding:clamp(24px,3vw,44px);display:grid;gap:16px;align-content:center}.aberta h3{display:block;font-size:clamp(34px,4vw,58px);padding-right:44px}.aberta .cp>p{font-size:17px}
+.passo{border-top:1px solid rgba(245,238,219,.28);padding-top:13px;display:grid;gap:8px}.passo>span{font-size:16px}.passo .linha{gap:8px}.aberta details summary{cursor:pointer;color:var(--ouro)}.aberta details ul{margin:10px 0 0;padding-left:20px;font-size:16px}.conta{display:flex;justify-content:space-between;align-items:baseline;font-size:22px}.conta b{font-weight:400;color:var(--ouro);font-size:28px}.aberta .acao{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:820px){.joia.aberta{grid-template-columns:minmax(0,1fr);border-radius:34px}.aberta>img{max-height:330px;min-height:0;aspect-ratio:1.2}.aberta .acao{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div data-v="joias"><div class="cab"><h1>Joias</h1><p>Titânio grau implante. Escolha uma coleção.</p></div>
+<div class="faixa" style="padding-top:20px"><div class="portais" id="portais"></div><div style="margin-top:clamp(40px,5vw,72px)"><input id="busca" type="search" placeholder="Ou busque pelo nome da joia" aria-label="Buscar joia" style="max-width:520px"></div><div class="grade" id="achados" style="margin-top:36px"></div></div></div>
+<div data-v="colecao"><div class="cab"><a class="volta" href="#joias">Todas as coleções</a><h1 id="colN"></h1><p id="colT"></p></div><div class="faixa" style="padding-top:20px"><div class="grade" id="lista"></div></div></div>
 <section class="faixa zelo" data-v="joias"><div class="topo"><h2>Do ultrassom à autoclave</h2></div><div class="tres"><div><h3>Limpeza</h3><p>Desinfecção em álcool 70° e esterilização por ultrassom com detergente enzimático.</p></div><div><h3>Selagem</h3><p>Cada joia é selada em papel grau cirúrgico.</p></div><div><h3>Autoclave</h3><p>A peça selada passa pela autoclave e só é aberta na sua aplicação.</p></div></div></section>
 
 <style>
 .metodo{padding-top:clamp(20px,3vw,40px)}.obra{display:grid;gap:16px;align-content:start}.obra button{padding:0;border:0;background:none;cursor:zoom-in;border-radius:44px;overflow:hidden;aspect-ratio:4/5}.obra img{width:100%;height:100%;object-fit:cover;transition:transform .7s}.obra button:hover img{transform:scale(1.05)}
 .marca-h form{max-width:900px}#agVai{justify-self:start}
-form{display:grid;grid-template-columns:1fr 1fr;gap:18px}form>*{grid-column:span 2}form .m{grid-column:span 1}label,fieldset{display:grid;gap:8px;font-weight:500;border:0;padding:0;margin:0}legend{padding:0 0 8px}input[type=range]{accent-color:var(--ouro);padding:0;background:none;border:0}
+form{display:grid;grid-template-columns:1fr 1fr;gap:18px}form>*{grid-column:span 2}form .m{grid-column:span 1}label,fieldset{display:grid;gap:8px;font-weight:400;border:0;padding:0;margin:0}legend{padding:0 0 8px}input[type=range]{accent-color:var(--ouro);padding:0;background:none;border:0}
 @media(max-width:480px){form .m{grid-column:span 2}}
 </style>
 <div data-v="tattoo"><div class="cab"><h1>Tattoo</h1><p>Desenho à mão livre, direto na pele, pensado para o seu corpo.</p><div class="linha" style="margin-top:24px"><a class="bt" href="#marcar">Marcar minha tattoo</a></div></div></div>
@@ -133,6 +172,7 @@ form{display:grid;grid-template-columns:1fr 1fr;gap:18px}form>*{grid-column:span
 <div class="marca-h"><form id="agenda">
 <fieldset><legend>O que você quer fazer?</legend><div class="linha" id="servico"><button class="chip" type="button" aria-pressed="true">Tatuagem</button><button class="chip" type="button" aria-pressed="false">Perfuração</button><button class="chip" type="button" aria-pressed="false">Trocar joia</button></div></fieldset>
 <label class="m">Seu nome<input id="agNome" autocomplete="name"></label>
+<label class="m">Com quem<select id="agCom"><option value="">Quem estiver disponível</option></select></label>
 <label class="m">Desenho<select id="agTotem"><option value="">Ideia minha</option></select></label>
 <label class="m">Lugar do corpo<input id="agLugar" placeholder="Ex.: antebraço, orelha, peito"></label>
 <label class="m"><span>Tamanho: <output id="agCmV">15 cm</output></span><input id="agCm" type="range" min="3" max="60" value="15"></label>
@@ -160,6 +200,19 @@ form{display:grid;grid-template-columns:1fr 1fr;gap:18px}form>*{grid-column:span
 </div></div></div>
 
 <style>
+.lei{display:grid;grid-template-columns:290px minmax(0,1fr);gap:clamp(28px,4.5vw,80px);align-items:start;padding-top:clamp(28px,4vw,60px)}.lei aside{position:sticky;top:104px;display:grid;gap:22px;max-height:calc(100vh - 124px);overflow:auto;scrollbar-width:thin;margin:0}.lei nav{display:grid;gap:4px}.lei nav a{padding:12px 18px;border-radius:16px;text-decoration:none}.lei nav a[aria-current]{background:var(--verde);color:var(--ouro)}
+#leiI{list-style:none;margin:0;padding:18px 0 0;border-top:1px solid rgba(245,238,219,.25)}#leiI button{width:100%;text-align:left;background:none;border:0;color:var(--creme);font:16px/1.35 var(--c);padding:7px 18px;min-height:0;cursor:pointer;opacity:.82}#leiI button:hover{color:var(--ouro);opacity:1}
+.doc{background:#fbf8ef;color:#1f241b;border-radius:10px;padding:clamp(26px,5.5vw,92px);max-width:none;margin:0;box-shadow:0 30px 80px rgba(0,0,0,.35)}.doc p,.doc li{font-size:17px;line-height:1.7;max-width:74ch;margin:0 0 14px;overflow-wrap:anywhere}
+.timbre{display:flex;gap:20px;align-items:center;border-bottom:2px solid #3b4c30;padding-bottom:26px;margin-bottom:38px}.timbre svg{width:52px;height:72px;color:#3b4c30;flex:none}.timbre strong{font:400 28px/1.1 var(--t);color:#3b4c30;display:block}.timbre span{font-size:15px;line-height:1.5;display:block}
+.doc h1{font-size:clamp(34px,4.4vw,60px);margin-bottom:12px;color:#26321e}.doc .vig{font-size:16px;color:#575e4f;margin-bottom:34px}
+.pontos{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:1px;background:#cfc7ae;border:1px solid #cfc7ae;margin:0 0 40px}.pontos div{background:#f4eedc;padding:18px 20px}.pontos b{font:400 27px/1.15 var(--t);color:#3b4c30;display:block}.pontos span{font-size:15px;line-height:1.4;display:block;margin-top:4px}
+@media(max-width:560px){.pontos{grid-template-columns:repeat(2,minmax(0,1fr))}.pontos div{padding:14px}.pontos b{font-size:23px}.pontos div:nth-child(3):last-child{grid-column:span 2}}
+.doc section{padding-top:30px;scroll-margin-top:90px}.doc h2{font-size:clamp(21px,1.9vw,27px);letter-spacing:0;color:#3b4c30;margin-bottom:16px;display:grid;grid-template-columns:44px 1fr}.doc section>p,.doc section>ul{margin-left:44px}.doc ul{padding-left:20px}.doc .assina{border-top:2px solid #3b4c30;margin-top:44px;padding-top:24px}.doc .assina a{color:#3b4c30}
+@media(max-width:960px){.lei{grid-template-columns:minmax(0,1fr)}.lei aside{position:static;max-height:none}.lei nav{display:flex;overflow-x:auto;scrollbar-width:none;margin-inline:-20px;padding-inline:20px}.lei nav a{flex:none;border:1px solid rgba(245,238,219,.35)}#leiI{display:none}.doc section>p,.doc section>ul{margin-left:0}.doc h2{grid-template-columns:auto 1fr;gap:10px}.timbre{align-items:flex-start;gap:14px}.lei{padding-inline:12px}.lei nav{margin-inline:-12px;padding-inline:12px}}
+</style>
+<div data-v="termos privacidade reembolso"><div class="faixa lei"><aside><nav aria-label="Documentos"><a href="#termos">Termos e condições</a><a href="#privacidade">Privacidade</a><a href="#reembolso">Troca e reembolso</a></nav><ol id="leiI" aria-label="Seções"></ol></aside><article class="doc"><div class="timbre"><svg viewBox="230 150 550 780" aria-hidden="true"><path class="marca" fill="currentColor" fill-rule="evenodd"/></svg><div><strong>Santa &amp; Co</strong><span>CNPJ 57.347.462/0001-05</span><span>Av. Luiz Xavier, 68, Galeria Tijucas, Centro, Curitiba, PR, 80060-120</span></div></div><h1 id="leiT"></h1><p class="vig">Versão de 21 de dezembro de 2026</p><div class="pontos" id="leiP"></div><div id="leiX"></div><div class="assina"><p>Dúvidas sobre este documento: santainbox@outlook.com ou WhatsApp <a class="fone" data-zap="Olá, Santa &amp; Co! Tenho uma dúvida sobre as políticas do site." target="_blank" rel="noopener"></a></p></div></article></div></div>
+
+<style>
 .pn{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,60px);align-items:start}.pn ul{list-style:none;margin:0;padding:0;display:grid}.pn li{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid rgba(245,238,219,.25)}.pn li img{width:52px;height:52px;border-radius:14px;object-fit:cover}.pn li span{flex:1}.pn li small{display:block;font-size:15px;opacity:.85}.pn li button{min-height:44px;background:none;border:0;color:var(--ouro);font:500 16px var(--c);cursor:pointer;text-decoration:underline}
 @media(max-width:900px){.pn{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -177,26 +230,25 @@ dialog{border:0;padding:0;background:var(--verde);color:var(--creme);max-width:m
 .x{position:absolute;right:14px;top:14px;z-index:2;width:46px;height:46px;border-radius:50%;border:0;background:var(--preto);color:var(--creme);font-size:24px;cursor:pointer}
 .det{display:grid;grid-template-columns:1fr 1fr}.det>img{width:100%;height:100%;object-fit:cover;min-height:300px}.det>div{padding:clamp(24px,4vw,48px);display:grid;gap:16px;align-content:center}.det h2{padding-right:40px}.det ul{margin:0;padding-left:20px;font-size:16px}
 #gav{margin:0 0 0 auto;height:100dvh;max-height:none;width:min(440px,100vw);max-width:none;border-radius:0}#gav>div{padding:28px 24px;display:grid;gap:18px;align-content:start;min-height:100%}#gav ul{list-style:none;padding:0;margin:0}#gav li{display:grid;grid-template-columns:70px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid rgba(245,238,219,.25)}#gav li img{border-radius:18px;width:70px;height:70px;object-fit:cover}
-.qt{display:inline-flex;align-items:center;gap:4px}.qt button{width:44px;height:44px;border-radius:50%;border:1px solid var(--ouro);background:none;color:inherit;font-size:20px;cursor:pointer}.qt b{min-width:26px;text-align:center;font-weight:500}
+.qt{display:inline-flex;align-items:center;gap:4px}.qt button{width:44px;height:44px;border-radius:50%;border:1px solid var(--ouro);background:none;color:inherit;font-size:20px;cursor:pointer}.qt b{min-width:26px;text-align:center;font-weight:400}
 #luz{background:none;text-align:center}#luz img{max-height:86svh;margin:auto;border-radius:30px}
 #diz{position:fixed;left:50%;bottom:26px;translate:-50% 0;z-index:80;background:var(--creme);color:var(--preto);border-radius:999px;padding:12px 24px;max-width:calc(100% - 32px)}
 @media(max-width:700px){.det{grid-template-columns:1fr}.det>img{max-height:340px}}
 </style>
-<footer><div class="faixa"><div class="pe"><svg viewBox="230 150 550 780" aria-hidden="true"><path class="marca" fill="currentColor" fill-rule="evenodd"/></svg><div><span>Av. Luiz Xavier, 68, Galeria Tijucas, Curitiba</span><a data-zap="Olá, Santa & Co! Vim pelo site." target="_blank" rel="noopener" class="fone"></a></div><div><a href="https://santastudio.com.br/titanio-termos-e-condicoes" target="_blank" rel="noopener">Termos e condições</a><a href="https://santastudio.com.br/politica-de-privacidade" target="_blank" rel="noopener">Privacidade</a><a href="https://santastudio.com.br/politica-de-reembolso" target="_blank" rel="noopener">Reembolso</a></div></div>
-<div class="fim"><span>© 2026 Santa e Co. Todos os direitos reservados.</span><span>Desenhos e totens © Fabricio Soares.</span></div></div></footer>
+<footer><div class="faixa"><div class="pe"><svg viewBox="230 150 550 780" aria-hidden="true"><path class="marca" fill="currentColor" fill-rule="evenodd"/></svg><div><span>Av. Luiz Xavier, 68, Galeria Tijucas, Curitiba</span><a data-zap="Olá, Santa & Co! Vim pelo site." target="_blank" rel="noopener" class="fone"></a></div><div><a href="#termos">Termos e condições</a><a href="#privacidade">Privacidade</a><a href="#reembolso">Troca e reembolso</a></div></div>
+<div class="fim"><span>© 2026 Santa e Co. Todos os direitos reservados. CNPJ 57.347.462/0001-05</span><span>Desenhos e totens © Fabricio Soares.</span><span>Site criado por Lian Evangelista</span></div></div></footer>
 <a id="zap" data-zap="Olá, Santa & Co! Vim pelo site." target="_blank" rel="noopener" aria-label="Chamar no WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3-.4-4.300-1.200l-.3-.2-3 .8.8-3-.2-.3A8.200 8.200 0 1 1 12 20.200Zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8-.2-.1-.4-.1-.6.100l-.8 1c-.1.200-.3.200-.5.100a6.700 6.700 0 0 1-3.300-2.900c-.2-.4.200-.4.700-1.300.1-.2 0-.3 0-.4l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.100-.7.300-.2.300-.9.900-.9 2.100s.9 2.400 1 2.600c.1.200 1.800 2.700 4.300 3.800 1.600.7 2.200.7 3 .6.500-.1 1.500-.6 1.700-1.200.2-.6.2-1.100.2-1.200l-.5-.6Z"/></svg></a>
-<dialog id="det" aria-label="Detalhes da joia"></dialog>
-<dialog id="gav" aria-label="Sacola"><div><button class="x" type="button" data-fecha aria-label="Fechar">×</button><h2>Sacola</h2><ul id="sacL"></ul><p id="sacV">Sua sacola está vazia. Escolha uma joia para começar.</p><label id="sacE">Como quer receber?<select id="entrega"><option>Aplicar no estúdio</option><option>Retirar no estúdio</option><option>Combinar envio</option></select></label><p class="preco" id="sacT"></p><a class="bt" id="sacVai" target="_blank" rel="noopener">Fechar pedido no WhatsApp</a><small style="font-size:15px">Pagamento e disponibilidade são confirmados pela equipe na conversa.</small></div></dialog>
+<dialog id="gav" aria-label="Sacola"><div><button class="x" type="button" data-fecha aria-label="Fechar">×</button><h2>Sacola</h2><p id="sacV">Sua sacola está vazia. Escolha uma joia para começar.</p><div id="sacC" style="display:grid;gap:22px"><div class="passo"><h3>Suas joias</h3><ul id="sacL"></ul><p id="sacD"></p></div><div class="passo"><h3>Recebimento</h3><select id="entrega" aria-label="Como quer receber"><option>Aplicar no estúdio</option><option>Retirar no estúdio</option><option>Combinar envio</option></select></div><div class="passo"><h3>Seu nome</h3><input id="sacNome" aria-label="Seu nome" autocomplete="name"></div><div class="passo" id="sacT"></div><a class="bt" id="sacVai" target="_blank" rel="noopener">Fechar pedido no WhatsApp</a><small style="font-size:15px">Pagamento e disponibilidade são confirmados pela equipe na conversa.</small></div></div></dialog>
 <dialog id="luz" aria-label="Foto ampliada"></dialog>
 <div id="diz" role="status" hidden></div>
 
-<script src="desenhos.js"></script><script src="catalogo.js"></script>
+<script src="desenhos.js"></script><script src="catalogo.js"></script><script src="legal.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const e=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const rs=n=>Number(n).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
-const C=CATALOGO,T=TOTENS,NOMES={due:'Dué',cupendiepes:'Cupendiepes',caruara:'Caruara',caipora:'Caipora',duende:'Duende',romaozinho:'Romãozinho'};
+const C=CATALOGO,PROMO=CATALOGO.promo||{},T=TOTENS,NOMES={due:'Dué',cupendiepes:'Cupendiepes',caruara:'Caruara',caipora:'Caipora',duende:'Duende',romaozinho:'Romãozinho'};
 const zap=t=>'https://wa.me/'+C.contato.whatsapp+'?text='+encodeURIComponent(t);
 const totem=k=>T[k]?`<svg viewBox="0 0 ${T[k].w} ${T[k].h}" aria-hidden="true"><path pathLength="1" fill="currentColor" fill-rule="evenodd" d="${T[k].d}"/></svg>`:'';
 const calmo=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -223,13 +275,22 @@ abre.onclick=fecha;abre.onkeydown=ev=>{if(ev.key==='Enter'||ev.key===' '||ev.key
 {const g=$('#cobra').getContext('2d'),OURO='#e3bd55',FUNDO='#5f7257';
 const forma=o=>{g.beginPath();o.forEach((q,i)=>i?g.lineTo(...q):g.moveTo(...q));g.closePath()};
 const suave=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,pr=(t,a,b)=>Math.max(0,Math.min(1,(t-a)/(b-a)));
-const pinta=t=>{const q=suave(pr(t,0,1600)),gg=.12+.88*q,m=suave(pr(t,2150,3500)),rot=(1-q)*3.6-.35*Math.sin(Math.PI*pr(t,1600,2300));
-  const b=corpo(gg,m,rot);g.clearRect(0,0,1080,1080);g.lineJoin='round';
+const faixa=(b,x,y)=>{const o=[];for(let i=6;i<N-4;i++)o.push(lado(b,i,x));for(let i=N-5;i>=6;i--)o.push(lado(b,i,y));return o};
+const pinta=t=>{const q=suave(pr(t,0,1700)),gg=.14+.86*q,m=suave(pr(t,2950,4300)),gi=suave(pr(t,1750,2950));
+  const rot=(1-q)*3.4+(gi<1?-2*Math.PI*gi:0),b=corpo(gg,m,rot),v=1-m;
+  if(q<1){const am=(1-q)*.5;for(let i=0;i<N;i++){const d=am*Math.sin(i*.17-t/85)*34*Math.min(1,i/20);b.p[i][0]-=Math.sin(b.a[i])*d;b.p[i][1]+=Math.cos(b.a[i])*d}}
+  g.clearRect(0,0,1080,1080);g.lineJoin=g.lineCap='round';
+  const on=pr(t,1650,2350);if(on>0&&on<1){g.strokeStyle='#f3dc9a';for(const k of[0,.22]){const z=Math.max(0,on-k);if(!z)continue;g.globalAlpha=(1-z)*.55;g.lineWidth=7*(1-z);g.beginPath();g.arc(540,540,L*1.18/(2*Math.PI)+40+z*190,0,7);g.stroke()}g.globalAlpha=1}
+  const fim=N-1,h=b.p[fim],ah=b.a[fim];
+  if(v>.02){const li=gg<.97?1:m>.05?m*2:0,x=Math.max(0,Math.sin(t/95))*Math.min(1,li)*v;if(x>.02){const l=46*x,c=Math.cos(ah),n=Math.sin(ah),tx=h[0]+c*l,ty=h[1]+n*l;g.strokeStyle='#c9483a';g.lineWidth=5;g.beginPath();g.moveTo(h[0]-c*8,h[1]-n*8);g.lineTo(tx,ty);for(const k of[.5,-.5]){g.moveTo(tx,ty);g.lineTo(tx+Math.cos(ah+k)*17*x,ty+Math.sin(ah+k)*17*x)}g.stroke()}}
   forma(contorno(b));g.fillStyle=OURO;g.fill();
-  if(m<1){g.globalAlpha=(1-m)*pr(gg,.35,.6);g.strokeStyle='#4c5d3c';g.lineWidth=3;g.beginPath();for(let i=16;i<N-14;i+=3){if(b.w[i]<11)continue;const k=b.w[i]*.62,c=Math.cos(b.a[i]),s=Math.sin(b.a[i]),[x,y]=b.p[i];g.moveTo(x-s*k-c*7,y+c*k-s*7);g.lineTo(x+c*7,y+s*7);g.lineTo(x+s*k-c*7,y-c*k-s*7)}g.stroke();
-    g.globalAlpha=1-m;if(gg>.93){forma(contorno(b,N-13));g.strokeStyle=FUNDO;g.lineWidth=9;g.stroke()}g.globalAlpha=1;forma(contorno(b,N-14));g.fillStyle=OURO;g.fill()}
-  const i=N-6;g.fillStyle='#263120';g.globalAlpha=1-m;for(const s of[1,-1]){const o=lado({...b,w:b.w.map(v=>v*.5)},i,s);g.beginPath();g.arc(o[0],o[1],5,0,7);g.fill()}g.globalAlpha=1};
-if(calmo){abre.classList.add('s');setTimeout(fecha,900)}else{let t0;const roda=t=>{t0??=t;const d=t-t0;if(fim)return;pinta(d);if(d>3500)abre.classList.add('s');if(d>4700)return fecha();requestAnimationFrame(roda)};requestAnimationFrame(roda);setTimeout(fecha,8000)}
+  if(v>0){g.globalAlpha=v*.55;forma(faixa(b,.38,.99));g.fillStyle='#a87f28';g.fill();g.globalAlpha=v*.6;forma(faixa(b,-.72,-.42));g.fillStyle='#fbe9b0';g.fill();
+    g.globalAlpha=v*pr(gg,.3,.6);for(let i=12;i<N-15;i+=4){const k=b.w[i]*.5;if(k<5)continue;const c=Math.cos(b.a[i]),n=Math.sin(b.a[i]),[x,y]=b.p[i],l=Math.min(17,k*1.25);for(const[f,co]of[[1,'#3f5033'],[.45,'#e9c968']]){g.beginPath();g.moveTo(x+c*l*f,y+n*l*f);g.lineTo(x-n*k*f,y+c*k*f);g.lineTo(x-c*l*f,y-n*l*f);g.lineTo(x+n*k*f,y-c*k*f);g.closePath();g.fillStyle=co;g.fill()}}
+    if(gg>.93){g.globalAlpha=v;forma(contorno(b,N-13));g.strokeStyle=FUNDO;g.lineWidth=9;g.stroke()}g.globalAlpha=1;forma(contorno(b,N-14));g.fillStyle=OURO;g.fill();
+    g.globalAlpha=v;const w2={...b,w:b.w.map(z=>z*.56)},i=N-7;for(const s of[1,-1]){const o=lado(w2,i,s);g.fillStyle='#1b2316';g.beginPath();g.ellipse(o[0],o[1],8,6,b.a[i],0,7);g.fill();g.fillStyle='#fff3c9';g.beginPath();g.arc(o[0]+2,o[1]-2,2,0,7);g.fill();const y=lado({...b,w:b.w.map(z=>z*.3)},N-3,s);g.fillStyle='#6d5218';g.beginPath();g.arc(y[0],y[1],2.300,0,7);g.fill()}g.globalAlpha=1}};
+$('#abre b').innerHTML=[...'Santa & Co'].map((c,i)=>`<i style="transition-delay:${i*45}ms">${e(c)}</i>`).join('');
+const brilho=()=>{const l=$('#luzS'),a=performance.now(),k=n=>{const z=(n-a)/1100;if(z>1.2||!l.isConnected)return;l.setAttribute('gradientTransform',`translate(${z*1900} 0)`);requestAnimationFrame(k)};requestAnimationFrame(k)};
+if(calmo){abre.classList.add('s');setTimeout(fecha,900)}else{let t0;const roda=t=>{t0??=t;const d=t-t0;if(fim)return;pinta(d);if(d>4300&&!abre.classList.contains('s')){abre.classList.add('s');brilho()}if(d>5900)return fecha();requestAnimationFrame(roda)};requestAnimationFrame(roda);setTimeout(fecha,9000)}
 window.__pinta=pinta}
 
 /* ---------- catálogo: base do arquivo + o que foi salvo no painel ---------- */
@@ -237,56 +298,83 @@ let extra=lê('santa-painel',{produtos:{},equipe:{}}),db=null,assets=null;
 const junta=k=>{const x=extra[k],ids=new Set(C[k].map(i=>i.id));return[...C[k].map(i=>x[i.id]?{...i,...x[i.id]}:i),...Object.values(x).filter(i=>!ids.has(i.id))].filter(i=>!i.oculto)};
 const prods=()=>junta('produtos'),acha=id=>prods().find(p=>p.id===id);
 const fotoDe=p=>p.foto?`<img src="${e(p.foto)}" alt="${e(p.nome)}" loading="lazy">`:`<span class="sel"><svg viewBox="230 150 550 780" width="60%" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="${MARCA.d}"/></svg></span>`;
-const card=p=>`<article class="joia"><button class="ft${p.estoque>0?'':' fora'}" type="button" data-ver="${e(p.id)}" aria-label="Ver ${e(p.nome)}">${fotoDe(p)}</button><h3>${e(p.nome)}<span>${p.de?`<s>${rs(p.de)}</s>`:''}${rs(p.preco)}</span></h3></article>`;
-const D4=['tisifone','hefesto','selene','mirzam'];let filtro='';const semAc=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-const lista=()=>{const ps=prods(),q=semAc($('#busca').value),usadas=C.colecoes.filter(c=>ps.some(p=>p.colecao===c.id));
-  $('#chips').innerHTML=[{id:'',nome:'Todas'},...usadas].map(c=>`<button class="chip" type="button" data-f="${e(c.id)}" aria-pressed="${filtro===c.id}">${e(c.nome)}</button>`).join('');
-  $('#lista').innerHTML=usadas.filter(c=>!filtro||c.id===filtro).map(c=>{let v=ps.filter(p=>p.colecao===c.id&&(!q||semAc(p.nome+' '+p.pedra+' '+c.nome).includes(q)));
-    return v.length?`<section class="faixa col" data-c="${e(c.id)}"><div class="topo"><div><h2>${e(c.nome)}</h2></div></div><div class="grade">${v.map(card).join('')}</div></section>`:''}).join('')||'<div class="faixa"><p>Nenhuma joia com esse nome. Limpe a busca ou pergunte no WhatsApp.</p></div>';
-  $('#destaques').innerHTML=ps.filter(p=>p.estoque>0).sort((a,b)=>D4.includes(b.id)-D4.includes(a.id)).slice(0,4).map(card).join('')};
+const card=p=>p.id===aberta?compra(p):`<article class="joia"><button class="ft${p.estoque>0?'':' fora'}" type="button" data-abre="${e(p.id)}" aria-label="Comprar ${e(p.nome)}">${fotoDe(p)}</button><h3>${e(p.nome)}<span>${p.de?`<s>${rs(p.de)}</s>`:''}${rs(p.preco)}</span></h3></article>`;
+let aberta='';const semAc=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+/* promoção: a cada 3 joias, a de menor valor do trio sai pela metade */
+const ehJoia=p=>['mitos','celestes','divinos'].includes(p.colecao);
+const desconto=v=>{if(!PROMO.ativa)return 0;const u=v.flatMap(i=>{const p=acha(i.id);return ehJoia(p)?Array(i.n).fill(p.preco):[]}).sort((a,b)=>b-a);let d=0;for(let k=2;k<u.length;k+=3)d+=u[k]/2;return Math.round(d*100)/100};
+const chips=(n,v,s=0)=>`<div class="linha" data-g="${n}">${v.map((x,i)=>`<button class="chip" type="button" data-ch aria-pressed="${i===s}">${e(x)}</button>`).join('')}</div>`;
+const compra=p=>{const ok=p.estoque>0;return`<article class="joia aberta" data-id="${e(p.id)}">${p.foto?`<img src="${e(p.fotoGrande||p.foto)}" alt="${e(p.nome)}">`:'<i></i>'}<button class="x" type="button" data-abre="" aria-label="Fechar ${e(p.nome)}">×</button><div class="cp"><div><h3 tabindex="-1">${e(p.nome)}</h3><p class="preco">${p.de?`<s>${rs(p.de)}</s>`:''}${rs(p.preco)}</p></div><p>${e(p.texto)}</p>${ehJoia(p)?`<details><summary>Material e cuidados</summary><ul><li>${e(p.material||'Titânio ASTM F136, tratamento térmico ELI')}</li>${p.pedra?`<li>Cravejamento: ${e(p.pedra)}</li>`:''}<li>Anodizável de 12V a 105V</li><li>Selada em grau cirúrgico e autoclavada</li></ul></details>`:''}${ok?`${p.tamanhos?.length?`<div class="passo"><span>Tamanho</span>${chips('t',p.tamanhos)}</div>`:''}<div class="passo"><span>Quantidade (${p.estoque} em estoque)</span><span class="qt"><button type="button" data-n="-1" aria-label="Menos">−</button><b class="qn">1</b><button type="button" data-n="1" aria-label="Mais">+</button></span></div><div class="passo"><span>Como quer receber</span>${chips('r',['Aplicar no estúdio','Retirar no estúdio','Combinar envio'])}</div><div class="passo conta"><span>Total</span><b class="tt"></b></div><div class="acao"><a class="bt ja" target="_blank" rel="noopener">Comprar agora</a><button class="bt v" type="button" data-poe="${e(p.id)}">Pôr na sacola</button></div>`:`<a class="bt" target="_blank" rel="noopener" href="${zap('Olá, Santa & Co! Me avisem quando a joia '+p.nome+' voltar ao estoque?')}">Esgotada. Avise-me</a>`}</div></article>`};
+const escolha=a=>({n:+a.querySelector('.qn').textContent,t:a.querySelector('[data-g=t] [aria-pressed=true]')?.textContent||'',r:a.querySelector('[data-g=r] [aria-pressed=true]').textContent});
+const soma=a=>{if(!a?.querySelector('.tt'))return;const p=acha(a.dataset.id),c=escolha(a),t=p.preco*c.n-desconto([{id:p.id,n:c.n}]);a.querySelector('.tt').textContent=rs(t);a.querySelector('.ja').href=zap(`Olá, Santa & Co! Quero comprar:\n• ${c.n}x ${p.nome}${c.t?' ('+c.t+')':''}\nTotal: ${rs(t)}\nEntrega: ${c.r}`)};
+const cols=()=>{const ps=prods();return C.colecoes.filter(c=>ps.some(p=>p.colecao===c.id))};
+const CAPA={mitos:'cedalion',celestes:'mirzam',divinos:'apofis'},D4=['tisifone','hefesto','selene','mirzam'];
+const lista=()=>{const ps=prods(),q=semAc($('#busca').value.trim()),cs=cols();
+  $('#mCol').innerHTML=[{id:'joias',nome:'Todas as coleções'},...cs].map(c=>`<li><a href="#${e(c.id)}">${e(c.nome)}</a></li>`).join('');
+  $('#portais').innerHTML=cs.map(c=>{const v=ps.filter(p=>p.colecao===c.id),f=v.find(p=>p.id===CAPA[c.id])||v.find(p=>p.foto)||{};return`<a class="portal" href="#${e(c.id)}">${f.foto?`<img src="${e(f.fotoGrande||f.foto)}" alt="" loading="lazy">`:''}<strong>${e(c.nome)}</strong><span>${v.length} ${v.length>1?'peças':'peça'}</span></a>`}).join('');
+  const v=q?ps.filter(p=>semAc(p.nome+' '+(p.pedra||'')).includes(q)):[];$('#achados').innerHTML=q?v.map(card).join('')||'<p>Nenhuma joia com esse nome.</p>':'';
+  const c=cs.find(x=>x.id===colAtual);if(c){$('#colN').textContent=c.nome;$('#colT').textContent=c.texto;$('#lista').innerHTML=ps.filter(p=>p.colecao===c.id).map(card).join('')}
+  $('#destaques').innerHTML=ps.filter(p=>p.estoque>0||p.id===aberta).sort((a,b)=>D4.includes(b.id)-D4.includes(a.id)).slice(0,4).map(card).join('');$$('.aberta').forEach(soma)};
+let colAtual='';
+const abreJoia=id=>{const antes=aberta;aberta=id;const f=()=>{lista();const a=$$('.aberta').find(x=>x.offsetParent);if(a){a.scrollIntoView({block:'start',behavior:'instant'});a.querySelector('h3').focus({preventScroll:true})}else $$(`[data-abre="${antes}"]`).find(x=>x.offsetParent)?.focus()};f()};
 const gente=()=>{const g=junta('equipe'),d=g.find(x=>x.dono);const ig=x=>x.insta?`<a class="bt v" href="https://www.instagram.com/${encodeURIComponent(x.insta)}" target="_blank" rel="noopener">@${e(x.insta)}</a>`:'';
-  $('#dono').innerHTML=d?`<img src="${e(d.foto)}" alt="${e(d.nome)}, de terno preto"><div><h2>${e(d.nome)}</h2><p class="cargo">${e(d.papel)}</p><p>${e(d.texto)}</p><div class="linha"><a class="bt" href="#marcar">Marcar com ${e(d.nome.split(' ')[0])}</a>${ig(d)}</div></div>`:'';
-  $('#gente').innerHTML=g.filter(x=>!x.dono).map(x=>`<article><div class="rt">${x.foto?`<img src="${e(x.foto)}" alt="${e(x.nome)}" loading="lazy">`:totem(x.totem||'caipora')}</div><h3>${e(x.nome)}</h3><p class="cargo">${e(x.papel)}</p><p>${e(x.texto)}</p>${ig(x)}</article>`).join('')+(podeEditar?`<article class="vaga"><div class="rt">${totem('caipora')}</div><h3>Próximo colaborador</h3><p>Só você vê este espaço. Coloque nome, função e foto pelo painel.</p><a class="bt v" href="#painel">Adicionar</a></article>`:'')};
+  $('#dono').innerHTML=d?`<img src="${e(d.foto)}" alt="${e(d.nome)}, de terno preto"><div><h2>${e(d.nome)}</h2><p class="cargo">${e(d.papel)}</p><p>${e(d.texto)}</p><div class="linha"><a class="bt" href="#marcar" data-com="${e(d.nome)}">Marcar com ${e(d.nome.split(' ')[0])}</a>${ig(d)}</div></div>`:'';
+  $('#agCom').innerHTML='<option value="">Quem estiver disponível</option>'+g.map(x=>`<option>${e(x.nome)}</option>`).join('');
+  $('#gente').innerHTML=g.filter(x=>!x.dono).map(x=>`<article><div class="rt">${x.foto?`<img src="${e(x.foto)}" alt="${e(x.nome)}" loading="lazy">`:totem(x.totem||'caipora')}</div><h3>${e(x.nome)}</h3>${x.papel?`<p class="cargo">${e(x.papel)}</p>`:''}${x.texto?`<p>${e(x.texto)}</p>`:''}<div class="linha"><a class="bt v" href="#marcar" data-com="${e(x.nome)}">Marcar com ${e(x.nome)}</a>${ig(x)}</div></article>`).join('')+(podeEditar?`<article class="vaga"><div class="rt">${totem('caipora')}</div><h3>Próximo colaborador</h3><p>Só você vê este espaço. Coloque nome, função e foto pelo painel.</p><a class="bt v" href="#painel">Adicionar</a></article>`:'')};
 let podeEditar=false;
 
 /* ---------- sacola ---------- */
 let sac=lê('santa-sacola',[]);if(!Array.isArray(sac))sac=[];
 const sacola=()=>{sac=sac.filter(i=>acha(i.id)?.estoque>0);const n=sac.reduce((s,i)=>s+i.n,0),tot=sac.reduce((s,i)=>s+i.n*acha(i.id).preco,0);$('#sacN').textContent=n;
   $('#sacL').innerHTML=sac.map((i,k)=>{const p=acha(i.id);return`<li>${p.foto?`<img src="${e(p.foto)}" alt="">`:'<i></i>'}<span>${e(p.nome)}${i.t?', '+e(i.t):''}<br><b class="preco">${rs(p.preco*i.n)}</b></span><span class="qt"><button type="button" data-q="${k},-1" aria-label="Menos">−</button><b>${i.n}</b><button type="button" data-q="${k},1" aria-label="Mais">+</button></span></li>`}).join('');
-  $('#sacV').hidden=n>0;for(const s of['#sacE','#sacT','#sacVai'])$(s).hidden=!n;$('#sacT').textContent='Total: '+rs(tot);
-  $('#sacVai').href=zap(`Olá, Santa & Co! Quero fechar este pedido:\n${sac.map(i=>`• ${i.n}x ${acha(i.id).nome}${i.t?' ('+i.t+')':''}: ${rs(acha(i.id).preco*i.n)}`).join('\n')}\nTotal: ${rs(tot)}\nEntrega: ${$('#entrega').value}`);grava('santa-sacola',sac)};
-const poe=(id,n=1,t='')=>{const p=acha(id),i=sac.find(x=>x.id===id&&x.t===t),tem=sac.filter(x=>x.id===id).reduce((s,x)=>s+x.n,0);if(tem+n>p.estoque)return diz(`Só ${p.estoque} de ${p.nome} em estoque`);i?i.n+=n:sac.push({id,n,t});sacola();diz(p.nome+' na sacola')};
-const ver=id=>{const p=acha(id);if(!p)return;const ok=p.estoque>0;$('#det').innerHTML=`<button class="x" type="button" data-fecha aria-label="Fechar">×</button><div class="det"><img src="${e(p.fotoGrande||p.foto||'')}" alt="${e(p.nome)}" ${p.foto?'':'hidden'}><div><h2>${e(p.nome)}</h2><p class="preco">${p.de?`<s>${rs(p.de)}</s>`:''}${rs(p.preco)}</p><p>${e(p.texto)}</p>${['mitos','celestes','divinos'].includes(p.colecao)?`<ul><li>${e(p.material||'Titânio ASTM F136, tratamento térmico ELI')}</li>${p.pedra?`<li>Cravejamento: ${e(p.pedra)}</li>`:''}<li>Anodizável de 12V a 105V</li><li>Selada em grau cirúrgico e autoclavada</li></ul>`:''}${ok&&p.tamanhos?.length?`<label>Diâmetro<select id="dT">${p.tamanhos.map(t=>`<option>${e(t)}</option>`).join('')}</select></label>`:''}${ok?`<p>${p.estoque} em estoque</p><button class="bt" type="button" data-poe="${e(p.id)}">Pôr na sacola</button>`:`<a class="bt" target="_blank" rel="noopener" href="${zap('Olá, Santa & Co! Me avisem quando a joia '+p.nome+' voltar ao estoque?')}">Esgotada. Avise-me</a>`}</div></div>`;$('#det').showModal()};
+  $('#sacV').hidden=n>0;$('#sacC').hidden=!n;if(!n){grava('santa-sacola',sac);return}
+  const d=desconto(sac),jn=sac.filter(i=>ehJoia(acha(i.id))).reduce((s,i)=>s+i.n,0),f=3-jn%3;
+  $('#sacD').textContent=PROMO.ativa&&jn&&f<3?`${f===1?'Falta 1 joia':'Faltam 2 joias'} para ${jn>=3?'mais uma':'a 3ª'} sair pela metade do preço.`:'';
+  $('#sacT').innerHTML=(d?`<div class="conta" style="font-size:18px"><span>Subtotal</span><span>${rs(tot)}</span></div><div class="conta" style="font-size:18px"><span>3ª joia pela metade</span><span>− ${rs(d)}</span></div>`:'')+`<div class="conta"><span>Total</span><b>${rs(tot-d)}</b></div>`;
+  const nm=$('#sacNome').value.trim();$('#sacVai').href=zap(`Olá, Santa & Co!${nm?' Aqui é '+nm+'.':''} Quero fechar este pedido:\n${sac.map(i=>`• ${i.n}x ${acha(i.id).nome}${i.t?' ('+i.t+')':''}: ${rs(acha(i.id).preco*i.n)}`).join('\n')}${d?'\nPromoção 3ª joia pela metade: -'+rs(d):''}\nTotal: ${rs(tot-d)}\nEntrega: ${$('#entrega').value}`);grava('santa-sacola',sac)};
+const poe=(id,n=1,t='')=>{const p=acha(id),i=sac.find(x=>x.id===id&&x.t===t),tem=sac.filter(x=>x.id===id).reduce((s,x)=>s+x.n,0);if(tem+n>p.estoque)return diz(`Só ${p.estoque} de ${p.nome} em estoque`);i?i.n+=n:sac.push({id,n,t});sacola();diz(p.nome+' na sacola');return true};
 
 /* ---------- partes fixas ---------- */
 $$('[data-totens]').forEach(x=>x.innerHTML=Object.keys(T).map(k=>`<button class="totem" type="button" data-totem="${k}" aria-label="Reservar o totem ${NOMES[k]}">${totem(k)}${NOMES[k]}</button>`).join(''));
 $('#agTotem').insertAdjacentHTML('beforeend',Object.values(NOMES).map(n=>`<option value="${n}">Totem ${n}</option>`).join(''));
 $('#obras').innerHTML=[['textura','Texturas','Formas autênticas de preenchimento.','Rosto em hachuras tatuado na mão'],['paralelo','Paralelismo','Linhas que acompanham o contorno do rosto e do pescoço.','Tatuagem de linhas curvas no rosto e pescoço'],['simetria','Simetrias','Paralelas com o eixo central do seu corpo.','Tatuagem simétrica no pescoço e rosto, de perfil']].map(o=>`<div class="obra" style="border:0;padding:0"><button type="button" data-luz="img/${o[0]}.jpg" aria-label="Ampliar: ${o[3]}"><img src="img/${o[0]}.jpg" alt="${o[3]}" loading="lazy"></button><h3>${o[1]}</h3></div>`).join('');
+$$('[data-promo]').forEach(x=>{if(!PROMO.ativa){x.remove();return}x.querySelectorAll('.anda').forEach(a=>{const t=`<span>${(e(PROMO.texto)+'<i>✦</i>').repeat(6)}</span>`;a.innerHTML=t+t.replace('<span','<span aria-hidden="true"')})});
+$('.estrelas').innerHTML=[0,1,2,3,4].map(i=>`<svg viewBox="0 0 24 24" fill="#e3bd55" style="animation-delay:${.15*i}s"><path d="M12 2l3 6.700 7.200.8-5.400 4.900 1.500 7.200L12 18l-6.300 3.600 1.500-7.200L1.800 9.500 9 8.700z"/></svg>`).join('');
+$('#vozes').innerHTML=C.avaliacoes.map(a=>`<blockquote class="voz"><p>“${e(a.texto)}”</p><a href="${e(a.link)}" target="_blank" rel="noopener">Avaliação no Google</a></blockquote>`).join('');
 $$('.fone').forEach(x=>x.textContent=C.contato.telefone);$$('[data-zap]').forEach(x=>x.href=zap(x.dataset.zap));
 
 /* ---------- agenda ---------- */
 const hoje=new Date();$('#agDia').min=[hoje.getFullYear(),hoje.getMonth()+1,hoje.getDate()].map(v=>String(v).padStart(2,'0')).join('-');
 const agenda=()=>{const v=i=>$('#'+i).value.trim(),s=$('#servico [aria-pressed=true]').textContent,tat=s==='Tatuagem';$('#agCmV').textContent=v('agCm')+' cm';for(const i of['agTotem','agCm'])$('#'+i).closest('label').hidden=!tat;
-  const m=[`Olá, Santa & Co!${v('agNome')?' Aqui é '+v('agNome')+'.':''} Quero marcar: ${s.toLowerCase()}.`,tat&&v('agTotem')&&'Desenho: totem '+v('agTotem'),v('agLugar')&&'Lugar: '+v('agLugar'),tat&&'Tamanho: cerca de '+v('agCm')+' cm',v('agDia')&&'Dia de preferência: '+v('agDia').split('-').reverse().join('/'),v('agIdeia')&&'Ideia: '+v('agIdeia')].filter(Boolean).join('\n');$('#agVai').href=zap(m)};
+  const m=[`Olá, Santa & Co!${v('agNome')?' Aqui é '+v('agNome')+'.':''} Quero marcar: ${s.toLowerCase()}.`,v('agCom')&&'Com: '+v('agCom'),tat&&v('agTotem')&&'Desenho: totem '+v('agTotem'),v('agLugar')&&'Lugar: '+v('agLugar'),tat&&'Tamanho: cerca de '+v('agCm')+' cm',v('agDia')&&'Dia de preferência: '+v('agDia').split('-').reverse().join('/'),v('agIdeia')&&'Ideia: '+v('agIdeia')].filter(Boolean).join('\n');$('#agVai').href=zap(m)};
 $('#agenda').addEventListener('input',agenda);$('#agenda').onsubmit=ev=>ev.preventDefault();
 $('#agVai').onclick=ev=>{for(const[i,t]of[['agNome','Escreva seu nome para o estúdio saber quem é.'],['agLugar','Diga o lugar do corpo antes de enviar.']])if(!$('#'+i).value.trim()){ev.preventDefault();$('#agAviso').textContent=t;$('#'+i).focus();return}$('#agAviso').textContent='Agora é só enviar a mensagem no WhatsApp.'};
 $('#servico').onclick=ev=>{const b=ev.target.closest('button');if(b){for(const x of $('#servico').children)x.setAttribute('aria-pressed',x===b);agenda()}};
 
 /* ---------- abas ---------- */
-const ABAS=['inicio','joias','tattoo','artes','equipe','contato','painel'],LOAD={inicio:'due',joias:'caruara',tattoo:'duende',artes:'romaozinho',equipe:'caipora',contato:'cupendiepes',painel:'due'};let atual='';
-const mostra=(v,alvo)=>{$$('[data-v]').forEach(x=>x.hidden=!x.dataset.v.split(' ').includes(v));$$('header nav a').forEach(a=>a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));atual=v;$('#zap').hidden=v==='contato';(alvo?$(alvo):document.body).scrollIntoView({behavior:'instant'});if(!alvo)scrollTo({top:0,behavior:'instant'});$('header nav [aria-current]')?.scrollIntoView({block:'nearest',inline:'center',behavior:'instant'})};
-const rota=()=>{let h=location.hash.slice(1),alvo='';if(h==='marcar'){h='tattoo';alvo='#marcar'}if(!ABAS.includes(h)||(h==='painel'&&!podeEditar))h='inicio';$$('dialog[open]').forEach(d=>d.close());
-  if(h===atual||!atual||calmo)return mostra(h,alvo);const c=$('#troca');c.innerHTML=totem(LOAD[h]);c.style.color='var(--creme)';c.classList.remove('vai');void c.offsetWidth;c.classList.add('vai');setTimeout(()=>mostra(h,alvo),330)};
+const LEI={termos:'Termos e condições',privacidade:'Política de privacidade',reembolso:'Troca, devolução e reembolso'},ABAS=['inicio','joias','tattoo','artes','equipe','avaliacoes','contato','painel',...Object.keys(LEI)],LOAD={inicio:'due',joias:'caruara',tattoo:'duende',artes:'romaozinho',equipe:'caipora',contato:'cupendiepes',painel:'due'};let atual='';
+const PONTOS={termos:[['Uso pessoal','É o uso permitido do conteúdo do site'],['WhatsApp','É onde pedidos e horários são confirmados'],['CDC','A lei brasileira do consumidor se aplica']],privacidade:[['LGPD','Lei nº 13.709/18'],['Sem dados sensíveis','A loja não coleta esse tipo de dado'],['18 anos','Idade mínima para enviar dados']],reembolso:[['7 dias','Para desistir da compra online'],['30 dias','Para troca voluntária'],['90 dias','Para avisar de defeito em produto durável'],['5 dias úteis','Para dar início ao estorno']]};
+const lei=k=>{const g=[{t:'',v:[]}];for(const[t,x]of LEGAL[k])t==='h'?g.push({t:x,v:[]}):g.at(-1).v.push([t,x]);const li=v=>{let h='',u=false;for(const[t,x]of v){if(t==='li'&&!u){h+='<ul>';u=true}if(t!=='li'&&u){h+='</ul>';u=false}h+=`<${t}>${e(x)}</${t}>`}return h+(u?'</ul>':'')};$('#leiT').textContent=LEI[k];$('#leiP').innerHTML=PONTOS[k].map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');$('#leiP').style.setProperty('--n',PONTOS[k].length===4?2:3);let n=0;const gs=g.filter(x=>x.t||x.v.length).map(x=>({...x,n:x.t?++n:0,t:x.t.replace(/^\d+\. /,'')}));
+$('#leiI').innerHTML=gs.filter(x=>x.n).map(x=>`<li><button type="button" data-sec="${x.n}">${x.n}. ${e(x.t)}</button></li>`).join('');
+$('#leiX').innerHTML=gs.map(x=>x.n?`<section id="sec${x.n}"><h2><span>${x.n}.</span>${e(x.t)}</h2>${li(x.v)}</section>`:li(x.v)).join('');$$('.lei nav a').forEach(a=>a.hash==='#'+k?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));setTimeout(()=>{const n=$('.lei nav'),a=n.querySelector('[aria-current]');n.scrollLeft=a.offsetLeft-20},0)};
+const fechaMenu=()=>{$('#menu').classList.remove('on');$('#abreMenu').setAttribute('aria-expanded',false);document.body.style.overflow=''};
+$('#abreMenu').onclick=()=>{const o=$('#menu').classList.toggle('on');$('#abreMenu').setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':'';if(o)scrollTo({top:Math.max(scrollY,$('header').offsetTop),behavior:'instant'})};
+$$('#menu li>button').forEach(b=>b.onclick=()=>b.setAttribute('aria-expanded',b.getAttribute('aria-expanded')!=='true'));
+addEventListener('keydown',ev=>{if(ev.key==='Escape'){fechaMenu();document.activeElement?.closest?.('#menu')&&document.activeElement.blur()}});
+const mostra=(v,alvo)=>{const cx=C.colecoes.some(c=>c.id===v)?v:'';colAtual=cx;aberta='';lista();if(LEI[v])lei(v);const id=v;if(cx)v='colecao';$$('[data-v]').forEach(x=>x.hidden=!x.dataset.v.split(' ').includes(v));$$('#menu a').forEach(a=>a.hash==='#'+id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));$$('#menu li').forEach(l=>l.classList.toggle('aqui',!!l.querySelector('ul [aria-current]')));fechaMenu();atual=id;$('#zap').hidden=v==='contato';(alvo?$(alvo):document.body).scrollIntoView({behavior:'instant'});if(!alvo)scrollTo({top:0,behavior:'instant'});};
+const rota=()=>{let h=location.hash.slice(1),alvo='';if(h==='marcar'){h='tattoo';alvo='#marcar'}if((!ABAS.includes(h)&&!cols().some(c=>c.id===h))||(h==='painel'&&!podeEditar))h='inicio';$$('dialog[open]').forEach(d=>d.close());
+  if(h===atual||!atual||calmo)return mostra(h,alvo);const c=$('#troca');c.innerHTML=totem(LOAD[h]||'caruara');c.style.color='var(--creme)';c.classList.remove('vai');void c.offsetWidth;c.classList.add('vai');setTimeout(()=>mostra(h,alvo),330)};
 addEventListener('hashchange',rota);
 document.addEventListener('click',ev=>{const b=ev.target.closest('button,a');if(!b){if(ev.target.tagName==='DIALOG')ev.target.close();return}const d=b.dataset;
   if(b.getAttribute('href')==='#marcar'&&location.hash==='#marcar')$('#marcar').scrollIntoView();
-  if(d.ver)ver(d.ver);if(d.poe){poe(d.poe,1,$('#det').open?$('#dT')?.value||'':'');$('#det').close()}if('fecha'in d)b.closest('dialog').close();
+  if(d.sec)$('#sec'+d.sec).scrollIntoView();if('abre'in d)abreJoia(d.abre);const ab=b.closest('.aberta');if('ch'in d){for(const x of b.parentNode.children)x.setAttribute('aria-pressed',x===b);soma(ab)}if(d.n){const q=ab.querySelector('.qn'),p=acha(ab.dataset.id);q.textContent=Math.max(1,Math.min(p.estoque,+q.textContent+ +d.n));soma(ab)}if(d.com){$('#agCom').value=d.com;agenda()}
+  if(d.poe){const c=escolha(ab);if(poe(d.poe,c.n,c.t)){$('#entrega').value=c.r;sacola();$('#gav').showModal()}}if('fecha'in d)b.closest('dialog').close();
   if(d.q){const[k,n]=d.q.split(',').map(Number),i=sac[k];if(n>0&&sac.filter(x=>x.id===i.id).reduce((s,x)=>s+x.n,0)>=acha(i.id).estoque)diz('Esse é todo o estoque');else{i.n+=n;if(i.n<1)sac.splice(k,1);sacola()}}
-  if('f'in d){filtro=d.f;lista()}if(d.rola)$('#destaques').scrollBy({left:d.rola*$('#destaques').clientWidth*.8,behavior:'smooth'});
-  if(d.totem){$('#agTotem').value=NOMES[d.totem];$('#servico').children[0].click();location.hash='marcar';if(atual==='tattoo')rota();diz('Totem '+NOMES[d.totem]+' escolhido')}
+  
+  if(d.totem){$('#agTotem').value=NOMES[d.totem];$('#servico').children[0].click();if(location.hash==='#marcar')rota();else location.hash='marcar';diz('Totem '+NOMES[d.totem]+' escolhido')}
   if(d.luz){$('#luz').innerHTML=`<button class="x" type="button" data-fecha aria-label="Fechar">×</button><img src="${d.luz}" alt="">`;$('#luz').showModal()}
   if(d.ed)edita(...d.ed.split('|'));if(d.oc)salva(d.oc.split('|')[0],{...(extra[d.oc.split('|')[0]][d.oc.split('|')[1]]||{}),id:d.oc.split('|')[1],oculto:true})});
-$('#sac').onclick=()=>$('#gav').showModal();$('#entrega').onchange=sacola;$('#busca').oninput=lista;
+$('#sac').onclick=()=>$('#gav').showModal();$('#entrega').onchange=sacola;$('#sacNome').oninput=sacola;$('#busca').oninput=lista;
 const copia=(t,ok)=>navigator.clipboard?.writeText(t).then(()=>diz(ok),()=>diz('Não deu para copiar neste navegador'));
 
 

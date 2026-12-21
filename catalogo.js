@@ -4,6 +4,24 @@ window.CATALOGO={
   "whatsapp": "5541988647512",
   "telefone": "(41) 98864-7512"
  },
+ "promo": {
+  "ativa": true,
+  "texto": "Promoção: na compra de 2 joias, a 3ª sai pela metade do preço"
+ },
+ "avaliacoes": [
+  {
+   "texto": "Ele foi super educado comigo e conseguiu me acalmar durante todo o processo",
+   "link": "https://maps.app.goo.gl/Xf3E2gN9TUP6YPe66"
+  },
+  {
+   "texto": "Excelente atendimento. Todos os processos são explicados em detalhes",
+   "link": "https://maps.app.goo.gl/svaUC6twNMHdaYN89"
+  },
+  {
+   "texto": "Profissionais maravilhosos, todos muito cuidadosos com os procedimentos",
+   "link": "https://maps.app.goo.gl/vcBnk47CNQ5cUbb3A"
+  }
+ ],
  "colecoes": [
   {
    "id": "mitos",
@@ -257,20 +275,25 @@ window.CATALOGO={
    "dono": true
   },
   {
-   "id": "perfora",
-   "nome": "Santa Perfora",
-   "papel": "Perfuração corporal",
-   "insta": "santa.perfora",
-   "totem": "cupendiepes",
-   "texto": "A frente de piercing da casa: escolha da joia, do calibre e aplicação."
+   "id": "maserati",
+   "nome": "Maserati",
+   "papel": "",
+   "totem": "duende",
+   "texto": ""
   },
   {
-   "id": "tattooers",
-   "nome": "Santa Tattooers",
-   "papel": "Tatuagem",
-   "insta": "santa.tattooers",
-   "totem": "duende",
-   "texto": "A frente de tatuagem da casa, com trabalhos e agenda do estúdio."
+   "id": "santa",
+   "nome": "Santa",
+   "papel": "",
+   "totem": "due",
+   "texto": ""
+  },
+  {
+   "id": "mezalluna",
+   "nome": "Mezalluna",
+   "papel": "",
+   "totem": "caruara",
+   "texto": ""
   }
  ]
 };

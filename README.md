@@ -7,7 +7,8 @@ HTML, CSS e JavaScript puros, sem instalação nem build. Abra o `index.html` ou
 ## Arquivos
 
 - `index.html`: páginas, estilos e código do site
-- `catalogo.js`: produtos, coleções, equipe e telefone
+- `catalogo.js`: produtos, coleções, equipe, promoção, avaliações e telefone
+- `legal.js`: termos, privacidade e troca
 - `desenhos.js`: totens e o S da marca em vetor
 - `img/` e `fonts/`: fotos e letras
 
@@ -17,6 +18,10 @@ HTML, CSS e JavaScript puros, sem instalação nem build. Abra o `index.html` ou
 2. Cadastre ou edite os itens. Eles ficam salvos só no seu navegador.
 3. No fim do painel, exporte o `catalogo.js` e troque o arquivo deste repositório pelo novo.
 
+Para desligar a promoção, troque `"ativa": true` por `false` em `promo`, no `catalogo.js`.
+
 O `catalogo.js` também pode ser editado à mão.
 
 © 2026 Santa e Co. Desenhos e totens © Fabricio Soares.
+
+Site criado por Lian Evangelista.
