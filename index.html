@@ -281,37 +281,35 @@ const QUEIXO=dobra('M-42-15C-14-18 8-8 28-5C42-2 54-6 64-4C68-9 63-16 54-18C30-2
 const abre=$('#abre');let fim=false;
 const fecha=()=>{if(fim)return;fim=true;abre.classList.add('s','sai');setTimeout(()=>abre.remove(),900)};
 abre.onclick=fecha;abre.onkeydown=ev=>{if(ev.key==='Enter'||ev.key===' '||ev.key==='Escape')fecha()};
-{const g=$('#cobra').getContext('2d'),OURO='#e3bd55',TINTA='#11150c';
+{const g=$('#cobra').getContext('2d'),OURO='#e3bd55',TINTA='#2a1f0a';
 const suave=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,pr=(t,a,b)=>Math.max(0,Math.min(1,(t-a)/(b-a)));
 const forma=o=>{g.beginPath();o.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.closePath()};
 // rampa de metal: sombra, bronze, ouro, brilho
 const rampa=cs=>Array.from({length:40},(_,k)=>{const z=k/39*(cs.length-1),i=Math.min(cs.length-2,z|0),f=z-i;return'rgb('+cs[i].map((c,j)=>Math.round(c+(cs[i+1][j]-c)*f))+')'});
-const CLARA=rampa([[38,31,13],[104,78,28],[178,138,54],[227,189,85],[255,243,204]]),ESCURA=rampa([[14,18,10],[30,34,18],[58,56,26],[96,84,38],[176,150,78]]);
+const CLARA=rampa([[112,82,26],[158,120,42],[203,162,66],[230,193,92],[255,240,190]]);
 // luz fixa no alto à esquerda; u é a posição na largura do corpo (1 dorso, -1 ventre)
 const luz=(a,u)=>{const z=Math.sqrt(Math.max(0,1-u*u)),d=.42*Math.sin(a)*u-.62*Math.cos(a)*u+.66*z;return Math.max(0,.1+.62*Math.max(0,d)+.5*Math.pow(Math.max(0,d),9))};
 const tom=(r,l)=>r[Math.min(39,Math.max(0,l*39|0))];
 const P2=new Path2D(CRANIO),PB=new Path2D(CRANIO.replace(/C[^C]*Z$/,'')),Q2=new Path2D(QUEIXO);
 const degrade=(a,y0,y1,k=1)=>{const d=g.createLinearGradient(0,y0,0,y1);for(let i=0;i<=8;i++){const u=-1+i/4;d.addColorStop(i/8,tom(CLARA,luz(a,u*.96)*k))}return d};
 const linha=(d,c,w)=>{g.strokeStyle=c;g.lineWidth=w;g.stroke(new Path2D(d))};
-const queixo=(a,boca)=>{if(boca>.03){g.fillStyle='#3d130d';g.beginPath();g.moveTo(-60,-14);g.lineTo(50,2);g.lineTo(44,-6-34*boca);g.lineTo(-50,-26);g.fill()}
+const queixo=(a,boca)=>{if(boca>.03){g.fillStyle='#3a2a0c';g.beginPath();g.moveTo(-60,-14);g.lineTo(50,2);g.lineTo(44,-6-34*boca);g.lineTo(-50,-26);g.fill()}
   g.save();g.translate(-42,-15);g.rotate(-boca*.5);g.translate(42,15);g.fillStyle=degrade(a,-40,24,.8);g.fill(Q2);g.strokeStyle=TINTA;g.lineWidth=2.5;g.stroke(Q2);
-  for(let x=-50;x<52;x+=13)linha(`M${x} ${-19+(x+50)*.12}q-5-5-4-11`,'rgba(17,21,12,.6)',1.6);g.restore()};
+  for(let x=-50;x<52;x+=13)linha(`M${x} ${-19+(x+50)*.12}q-5-5-4-11`,'rgba(42,31,10,.6)',1.6);g.restore()};
 const cranio=(a,boca)=>{
-  if(boca>.05){g.fillStyle='#fff6dc';g.beginPath();g.moveTo(45,-2);g.quadraticCurveTo(46,-20*boca-4,35,-30*boca-3);g.quadraticCurveTo(37,-14*boca,34,-3);g.fill()}
+  if(boca>.05){g.fillStyle='#f6dc94';g.beginPath();g.moveTo(45,-2);g.quadraticCurveTo(46,-20*boca-4,35,-30*boca-3);g.quadraticCurveTo(37,-14*boca,34,-3);g.fill()}
   g.fillStyle=degrade(a,-26,48);g.fill(P2);g.strokeStyle=TINTA;g.lineWidth=2.5;g.stroke(PB);
   g.save();g.clip(P2);
   // escamas do crânio, menores perto do focinho
-  for(let r=0;r<9;r++)for(let c=0;c<13;c++){const x=-117+c*13+(r%2)*6.5,y0=-20+r*8,y=curva(x,y0);if(x>2&&y0<34||x>22||y0<-8+(x+40)*.1)continue;g.beginPath();g.moveTo(x+7,y);g.lineTo(x,y+4.6);g.lineTo(x-6,y);g.lineTo(x,y-4.6);g.closePath();g.strokeStyle='rgba(17,21,12,.55)';g.lineWidth=1.4;g.stroke()}
-  // faixa escura atrás do olho
-  g.fillStyle='rgba(17,21,12,.78)';g.fill(new Path2D(dobra('M20 20C0 16-30 8-60 6C-78 5-96 8-120 12C-120 6-120 0-120-4C-84-8-62-9-42-5C-20 0 4 8 20 20Z')));
-  for(let x=-30;x<62;x+=11)linha(`M${x} ${-13+(x+30)*.115}l3 9`,'rgba(17,21,12,.6)',1.6);
-  linha('M-30-3C-6-1 20 6 44 6C56 6 64 6 72 5','rgba(17,21,12,.5)',1.6);g.restore();
+  for(let r=0;r<9;r++)for(let c=0;c<13;c++){const x=-117+c*13+(r%2)*6.5,y0=-20+r*8,y=curva(x,y0);if(x>2&&y0<34||x>22||y0<-8+(x+40)*.1)continue;g.beginPath();g.moveTo(x+7,y);g.lineTo(x,y+4.6);g.lineTo(x-6,y);g.lineTo(x,y-4.6);g.closePath();g.strokeStyle='rgba(42,31,10,.55)';g.lineWidth=1.4;g.stroke()}
+  for(let x=-30;x<62;x+=11)linha(`M${x} ${-13+(x+30)*.115}l3 9`,'rgba(42,31,10,.6)',1.6);
+  linha('M-30-3C-6-1 20 6 44 6C56 6 64 6 72 5','rgba(42,31,10,.5)',1.6);g.restore();
   // olho em fenda sob a sobrancelha
   g.fillStyle=TINTA;g.beginPath();g.ellipse(16,25,13,10.5,-.12,0,7);g.fill();
-  const ir=g.createRadialGradient(16,24,1,16,24,10);ir.addColorStop(0,'#ffe9a0');ir.addColorStop(.6,'#e0a52c');ir.addColorStop(1,'#7a3f0e');
+  const ir=g.createRadialGradient(16,24,1,16,24,10);ir.addColorStop(0,'#fff0b8');ir.addColorStop(.6,'#e3bd55');ir.addColorStop(1,'#8a6620');
   g.fillStyle=ir;g.beginPath();g.ellipse(16,24.5,10,8.2,-.12,0,7);g.fill();
   g.fillStyle='#0b0d07';g.beginPath();g.ellipse(17,24.5,1.9,7.8,.08,0,7);g.fill();
-  g.fillStyle='#fffbe8';g.beginPath();g.arc(12.5,27,1.5,0,7);g.fill();
+  g.fillStyle='#fff0be';g.beginPath();g.arc(12.5,27,1.5,0,7);g.fill();
   g.fillStyle=degrade(a,-26,48);g.beginPath();g.moveTo(-4,38);g.quadraticCurveTo(14,33,34,26);g.quadraticCurveTo(33,34,22,39);g.quadraticCurveTo(8,43,-4,38);g.fill();
   linha('M-4 38Q14 33 34 26',TINTA,3.4);
   g.fillStyle=TINTA;g.beginPath();g.ellipse(58,14,3.6,2.2,-.5,0,7);g.fill();g.beginPath();g.ellipse(39,14,3.2,2.4,.3,0,7);g.fill()};
@@ -331,11 +329,10 @@ const pinta=t=>{
     const ds=1/COL;
     // ventre em placas
     for(let c=0;c<COL;c++){const s=c*ds;if(s>1-corte/(N-1))break;const A=em(s,-.16),B=em(s+ds*.84,-.16),C=em(s+ds*.6,-.97),D=em(s-ds*.24,-.97);g.fillStyle=tom(CLARA,Math.min(.84,luz(A[2],-.6)*.92+.04));g.beginPath();g.moveTo(A[0],A[1]);g.lineTo(B[0],B[1]);g.lineTo(C[0],C[1]);g.lineTo(D[0],D[1]);g.fill()}
-    // dorso em escamas, com o desenho de triângulos da jararaca
+    // dorso em escamas
     FIL.forEach((u,r)=>{const du=r?(u-FIL[r-1])*.98:.2;for(let c=0;c<COL;c++){const s=(c+(r%2)*.5)*ds;if(s>1-corte/(N-1))break;const A=em(s+ds*.62,u),B=em(s,Math.min(1,u+du)),C=em(s-ds*.5,u),D=em(s,u-du);
-      const f=Math.abs((s*19)%1-.5)*2,esc=f<.18+.62*(u+.1)&&s>.05;
-      g.fillStyle=tom(esc?ESCURA:CLARA,luz(A[2],u));g.beginPath();g.moveTo(A[0],A[1]);g.lineTo(B[0],B[1]);g.lineTo(C[0],C[1]);g.lineTo(D[0],D[1]);g.closePath();g.fill();
-      if(b.w[s*(N-1)|0]>9){g.strokeStyle='rgba(17,21,12,.75)';g.lineWidth=1.3;g.stroke()}}});
+      g.fillStyle=tom(CLARA,luz(A[2],u));g.beginPath();g.moveTo(A[0],A[1]);g.lineTo(B[0],B[1]);g.lineTo(C[0],C[1]);g.lineTo(D[0],D[1]);g.closePath();g.fill();
+      if(b.w[s*(N-1)|0]>9){g.strokeStyle='rgba(42,31,10,.75)';g.lineWidth=1.3;g.stroke()}}});
     g.globalAlpha=v*.8;forma(base);g.strokeStyle='#c79d3f';g.lineWidth=1.8;g.stroke();g.globalAlpha=1}
   if(m>0){g.globalAlpha=sv(m,.3,.95);forma(cor);g.fillStyle=OURO;g.fill();g.globalAlpha=1}
   cabeca(cranio);
